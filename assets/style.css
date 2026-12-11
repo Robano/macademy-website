@@ -38,16 +38,16 @@ p { margin: 0 0 1.1em; }
 }
 .site-header.over { position: absolute; top: 0; left: 0; right: 0; color: #fff; }
 .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; justify-self: start; }
-.brand svg.mark { width: 150px; height: auto; }
+.brand svg.logo { width: 140px; height: auto; display: block; }
 .brand .word {
   display: flex; align-items: center; gap: 12px; margin-top: 8px;
   font-family: var(--sans); font-size: 12px; letter-spacing: .42em; text-transform: uppercase;
 }
 .brand .word i { width: 1px; height: 22px; background: currentColor; display: block; }
-.mark .p-dark { fill: var(--ink); }
-.mark .p-light { fill: #c9c9c9; }
-.over .mark .p-dark { fill: #231f20; }
-.over .mark .p-light { fill: #fff; }
+.logo .p-dark { fill: #231f20; }
+.logo .p-light { fill: #b3b3b3; }
+.logo .wm { fill: var(--ink); }
+.over .logo .p-light, .over .logo .wm { fill: #fff; }
 .tagline { font-size: 13px; letter-spacing: .32em; text-transform: uppercase; justify-self: center; }
 .nav { justify-self: end; display: flex; gap: 10px; align-items: center; }
 .nav a {
@@ -146,7 +146,7 @@ body:has(.case-head) .site-header { position: absolute; top: 0; left: 0; right: 
 .case-head .label { margin-bottom: 22px; }
 .case-head.on-dark { color: #fff; }
 body:has(.case-head.on-dark) .site-header { color: #fff; }
-body:has(.case-head.on-dark) .mark .p-light { fill: #fff; }
+body:has(.case-head.on-dark) .logo .p-light, body:has(.case-head.on-dark) .logo .wm { fill: #fff; }
 .quotes { margin-top: 64px; border-top: 1px solid #ddd; padding-top: 56px; }
 
 /* ---------- Client logos ---------- */
@@ -180,7 +180,7 @@ body:has(.case-head.on-dark) .mark .p-light { fill: #fff; }
   body { font-size: 17px; }
   .site-header { grid-template-columns: 1fr auto; row-gap: 12px; }
   .tagline { display: none; }
-  .brand svg.mark { width: 110px; }
+  .brand svg.logo { width: 104px; }
   .nav a { padding: 10px 12px; font-size: 12px; }
   .split, .case { grid-template-columns: 1fr; }
   .case .media { order: -1; }
