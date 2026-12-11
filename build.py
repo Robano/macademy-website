@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "macademy.com.au"
-CONTACT_EMAIL = ""   # <-- add the contact email address here, e.g. "name@macademy.com.au"
+CONTACT_EMAIL = "rob@macademy.com.au"   # <-- add the contact email address here, e.g. "name@macademy.com.au"
 CONTACT_PHONE = ""   # <-- optional phone number
 
 SRC = json.load(open(os.path.join(ROOT, "_source/content.json")))
