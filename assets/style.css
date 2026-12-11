@@ -68,9 +68,9 @@ p { margin: 0 0 1.1em; }
   font-family: var(--serif); font-weight: 400; margin: 0;
   font-size: clamp(40px, 5.6vw, 92px); line-height: 1.08; letter-spacing: -.01em; max-width: 13ch;
 }
-.hero.home { background-image: url("../images/hero-home.jpg"); background-position: 70% center; }
+.hero.home { background-image: url("../images/orig/athena-t-shirt-02-mhfap.webp"); background-position: 60% 16%; }
 .hero.home h1 { max-width: 21ch; font-size: clamp(38px, 4.6vw, 80px); }
-.hero.work { background-image: url("../images/hero-work.jpg"); align-items: flex-end; padding-bottom: 12vh; }
+.hero.work { background-image: url("../images/orig/cover-genius-brand-07-e3myp.webp"); align-items: flex-end; padding-bottom: 12vh; }
 .hero.work h1 { font-size: clamp(56px, 7vw, 110px); line-height: 1.02; }
 
 /* ---------- Sections ---------- */
@@ -94,14 +94,16 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 }
 
 .clients { background: var(--paper); border-top: 1px solid #eee; }
-.clients img { width: 100%; margin-top: 24px; }
+
 
 /* ---------- Work list ---------- */
 .case { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 .case + .rule { width: 50%; height: 1px; background: var(--line); margin: clamp(56px, 7vw, 96px) auto; border: 0; }
 .case h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.2; font-weight: 500; letter-spacing: -.015em; margin: 0 0 32px; }
 .case h2 em { font-style: italic; }
-.case .media { aspect-ratio: 711 / 470; overflow: hidden; background: var(--soft); }
+.case .media { display: block; aspect-ratio: 711 / 470; overflow: hidden; background: var(--soft); }
+.case .media img { transition: transform .5s ease; }
+.case .media:hover img { transform: scale(1.03); }
 .case .media img { width: 100%; height: 100%; object-fit: cover; }
 .case .media.logo-tile { display: flex; align-items: center; justify-content: center; }
 .case .media.logo-tile img { width: auto; height: auto; max-width: 42%; max-height: 46%; object-fit: contain; }
@@ -137,6 +139,34 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .contact-card { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.5; }
 .contact-card a { text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
+/* ---------- Coloured page heads (from the original site palette) ---------- */
+.case-head { background: var(--c, #f4f3f1); padding: clamp(150px, 16vw, 220px) 0 clamp(56px, 7vw, 96px); margin-top: -1px; }
+body:has(.case-head) .site-header { position: absolute; top: 0; left: 0; right: 0; }
+.case-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.15; margin: 0; letter-spacing: -.005em; }
+.case-head .label { margin-bottom: 22px; }
+.case-head.on-dark { color: #fff; }
+body:has(.case-head.on-dark) .site-header { color: #fff; }
+body:has(.case-head.on-dark) .mark .p-light { fill: #fff; }
+.quotes { margin-top: 64px; border-top: 1px solid #ddd; padding-top: 56px; }
+
+/* ---------- Client logos ---------- */
+.logo-grid { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 36px 28px; align-items: center; }
+.logo-grid li { display: flex; align-items: center; justify-content: center; height: 100px; }
+.logo-grid img { max-height: 92px; max-width: 100%; width: auto; height: auto; }
+
+/* ---------- Galleries ---------- */
+.gallery figure img { width: auto; max-width: 100%; max-height: 88vh; }
+.gallery .back { text-align: center; }
+.gallery.grid .wrap:first-child { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery.grid figure { margin: 0; }
+.gallery.grid figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin: 0; max-height: none; }
+.gallery.grid .back { margin-top: 64px; }
+
+/* ---------- Founder ---------- */
+.founder { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; max-width: 1100px; }
+.founder .portrait img { width: 100%; height: auto; }
+.focus-word { letter-spacing: .06em; }
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid #e6e6e6; padding: 48px 0 56px; text-align: center; font-size: 15px; }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; margin-bottom: 18px; }
@@ -155,6 +185,10 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
   .split, .case { grid-template-columns: 1fr; }
   .case .media { order: -1; }
   .specialties { columns: 1; }
+  .logo-grid { grid-template-columns: repeat(4, 1fr); gap: 24px 20px; }
+  .logo-grid li { height: 70px; } .logo-grid img { max-height: 70px; }
+  .founder { grid-template-columns: 1fr; } .founder .portrait { max-width: 220px; }
+  .gallery.grid .wrap:first-child { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero { min-height: 78vh; }
   .hero.home { background-position: 78% center; }
   .hero.home::after { background: rgba(0,0,0,.25); }
