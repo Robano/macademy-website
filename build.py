@@ -145,8 +145,8 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og=None
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-cta">
-      <p class="eyebrow">Start a project</p>
-      <p class="footer-title">Got a brand to build — <em>or one to bring back to life?</em></p>
+      <p class="eyebrow">Let’s talk</p>
+      <p class="footer-title">What’s next <em>for your brand?</em></p>
       {mail}
     </div>
     <div class="footer-grid">
@@ -581,10 +581,6 @@ page("about", "About", f"""
     <div class="section-head"><div><p class="eyebrow">The people</p><h2 class="display">The people <em>behind the brands</em></h2></div></div>
     <div class="people-grid">{people_html}</div>
   </div>
-</section>
-<section class="section about-next">
-  <div class="wrap"><h2 class="display">What’s next <em>for your brand?</em></h2>
-  <p><a class="btn" href="{{R}}contact-us/">Let’s talk {ARROW}</a></p></div>
 </section>""",
      active="We", description="About M | Academy, the Sydney brand consultancy, and the people behind it: Rob Morrison and Lisa Romano.",
      og={"img": "hudson-signage-05.webp", "eyebrow": "About us", "title": "We build new brands. <em>And breathe new life into old ones.</em>"})
