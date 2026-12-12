@@ -71,10 +71,10 @@ def strip_tags(h): return html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
 MARK = """<svg class="logo" viewBox="0 0 283.5 213" role="img" aria-label="M | Academy"><g class="p-dark"><polygon points="187.7,154.6 187.7,51.5 143.6,0 143.6,103.1"/><polygon points="95.7,154.6 95.7,51.5 139.9,0 139.9,103.1"/><polygon points="92,154.6 92,51.5 47.9,0 47.9,103.1"/><polygon points="0,154.6 0,51.5 44.2,0 44.2,103.1"/></g><g class="p-light"><polygon points="283.5,154.6 283.5,51.5 239.3,0 239.3,103.1"/><polygon points="191.4,154.6 191.4,51.5 235.6,0 235.6,103.1"/></g><g class="wm"><path d="M28.3,194.5l3.2-16.6l5.3,12l5.5-12l2.9,16.6h-2.4l-1.5-9.3l-4.6,10l-4.4-10l-1.7,9.3H28.3z"/><path d="M101,190.8h-6.6l-1.7,3.7h-2.5l7.6-16.4l7.4,16.4h-2.5L101,190.8z M100,188.6l-2.3-5.2l-2.4,5.2H100z"/><path d="M128,179.9v2.8c-1.3-1.1-2.7-1.7-4.2-1.7c-1.6,0-2.9,0.6-4,1.7c-1.1,1.1-1.6,2.5-1.6,4.2c0,1.6,0.5,3,1.6,4.1 c1.1,1.1,2.4,1.7,4,1.7c0.8,0,1.5-0.1,2.1-0.4c0.3-0.1,0.7-0.3,1-0.5c0.3-0.2,0.7-0.5,1.1-0.8v2.8c-1.3,0.8-2.7,1.1-4.2,1.1 c-2.2,0-4.1-0.8-5.6-2.3c-1.6-1.6-2.3-3.4-2.3-5.6c0-2,0.7-3.7,1.9-5.3c1.6-1.9,3.7-2.8,6.2-2.8 C125.4,178.8,126.7,179.2,128,179.9z"/><path d="M150.6,190.8H144l-1.7,3.7h-2.5l7.6-16.4l7.4,16.4h-2.5L150.6,190.8z M149.7,188.6l-2.3-5.2l-2.4,5.2H149.7z"/><path d="M167,194.5v-15.4h3.2c1.6,0,2.8,0.2,3.7,0.5c1,0.3,1.8,0.8,2.6,1.5c1.6,1.5,2.4,3.4,2.4,5.7c0,2.4-0.8,4.3-2.5,5.8 c-0.8,0.7-1.7,1.2-2.6,1.5c-0.9,0.3-2.1,0.4-3.6,0.4H167z M169.3,192.4h1c1,0,1.9-0.1,2.6-0.3c0.7-0.2,1.3-0.6,1.9-1.1 c1.1-1,1.7-2.4,1.7-4.1c0-1.7-0.6-3.1-1.7-4.1c-1-0.9-2.5-1.4-4.5-1.4h-1V192.4z"/><path d="M200.6,181.3h-6.2v3.7h6v2.2h-6v5.2h6.2v2.2h-8.5v-15.4h8.5V181.3z"/><path d="M213.3,194.5l3.2-16.6l5.3,12l5.5-12l2.9,16.6h-2.4l-1.5-9.3l-4.6,10l-4.4-10l-1.7,9.3H213.3z"/><path d="M246.9,187.9l-5-8.8h2.7l3.5,6.2l3.5-6.2h2.7l-5.1,8.8v6.7h-2.3V187.9z"/><rect x="71.1" y="162.8" width="1" height="50.2"/></g></svg>"""
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64.5 283.5 283.5"><g fill="#231f20"><polygon points="187.7,154.6 187.7,51.5 143.6,0 143.6,103.1"/><polygon points="95.7,154.6 95.7,51.5 139.9,0 139.9,103.1"/><polygon points="92,154.6 92,51.5 47.9,0 47.9,103.1"/><polygon points="0,154.6 0,51.5 44.2,0 44.2,103.1"/></g><g fill="#b3b3b3"><polygon points="283.5,154.6 283.5,51.5 239.3,0 239.3,103.1"/><polygon points="191.4,154.6 191.4,51.5 235.6,0 235.6,103.1"/></g></svg>"""
 
-NAV = [("Why", "why-us/"), ("We", "people/"), ("Work", "work/")]
+NAV = [("Why", "why-us/"), ("We", "about/"), ("Work", "work/")]
 FOOTER_COLS = [
-    ("Studio", [("Work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "testimonials/")]),
-    ("People", [("Rob Morrison", "people/#rob"), ("Lisa Romano", "people/#lisa")]),
+    ("Studio", [("Work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "why-us/#testimonials")]),
+    ("About", [("M | Academy", "about/"), ("Rob Morrison", "about/#rob"), ("Lisa Romano", "about/#lisa")]),
     ("Contact", [("Start a project", "contact-us/")]),
 ]
 PAGES_BUILT = []
@@ -273,7 +273,7 @@ home = f"""
   <div class="wrap narrow">
     <figure class="quote big"><blockquote>“Rob’s understanding of branding, and his ability to extract our DNA, vision and purpose from multiple stakeholders, was first class.”</blockquote>
     <figcaption>Luke Targett, Head of Marketing, Cover Genius</figcaption></figure>
-    <a class="text-link" href="{{R}}testimonials/">Read more testimonials {ARROW}</a>
+    <a class="text-link" href="{{R}}why-us/#testimonials">Read more testimonials {ARROW}</a>
   </div>
 </section>
 
@@ -451,11 +451,7 @@ b = re.sub(r"<strong>FOCUS</strong>\s*", "", b)
 items = re.findall(r"<p>(means .*?)</p>", b, re.S)
 rest = re.sub(r"<p>means .*?</p>", "", b, flags=re.S)
 focus = "".join(f'<li><span class="focus-num">{n:02d}</span><p><strong>Focus</strong> {txt}</p></li>' for n, txt in enumerate(items, 1))
-page("why-us", "Why choose us", f"""
-{page_head("Why choose us", "Why going small <em>can provide big results</em>", SOFT)}
-<section class="section"><div class="wrap narrow prose">{rest}</div>
-<div class="wrap"><ol class="focus-list">{focus}</ol></div></section>""",
-     active="Why", description="Why a boutique brand consultancy delivers big results: focus.")
+
 
 PEOPLE = [
     # key, name, role, summary, previously, photo, old page slug
@@ -495,21 +491,45 @@ people_html = "".join(f"""
   <p class="person-prev"><span>Previously</span> {' · '.join(p[4])}</p>
   <details class="person-bio"><summary>Read {p[1].split()[0]}’s full bio</summary><div class="prose">{person_bios[p[0]]}</div></details>
 </article>""" for p in PEOPLE)
-page("people", "People", f"""
-{page_head("Our people", "The people <em>behind the brands</em>", SOFT, "A small, senior team. The people you brief are the people who do the work.")}
-<section class="section"><div class="wrap people-grid">{people_html}</div></section>""",
-     active="We", description="Meet Rob Morrison and Lisa Romano, the people behind M | Academy.")
-for p in PEOPLE: redirect(p[6], "people/")
+page("about", "About", f"""
+{page_head("About", "About <em>M | Academy</em>", SOFT, "A Sydney brand consultancy creating new brands and resuscitating old ones.")}
+<section class="section">
+  <div class="wrap split">
+    <div><p class="eyebrow">The studio</p><h2 class="display">Two people. <em>Decades of brand building.</em></h2></div>
+    <div class="intro-body">
+      <p>M | Academy was founded in Sydney in 2015 by creative director Rob Morrison. Today Rob and digital strategist Lisa Romano work directly with every client, from the first workshop to the final rollout.</p>
+      <p>Between them, they bring experience across advertising, television, publishing, retail and digital products, at places like RBI, Foxtel, 3 mobile, Vodafone, Cummins&amp;Partners, News Corp Australia and the ABC.</p>
+      <p>We’ve launched new brands for companies like Athena, dcx and Alpha Indigo, and brought established brands like Hudson and Cover Genius back to life.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="people">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">The people</p><h2 class="display">The people <em>behind the brands</em></h2></div></div>
+    <div class="people-grid">{people_html}</div>
+  </div>
+</section>""",
+     active="We", description="About M | Academy, the Sydney brand consultancy, and the people behind it: Rob Morrison and Lisa Romano.")
+redirect("people", "about/")
+for p in PEOPLE: redirect(p[6], "about/")
 
 quotes = []
 for bb in blocks("testimonials"):
     if bb["t"] == "quote":
         q, _, w = bb["v"].split("#block-")[0].strip().rpartition("—")
         quotes.append((q.strip().strip("“”\" "), re.sub(r"\s+,", ",", w.strip())))
-page("testimonials", "Testimonials", f"""
-{page_head("Testimonials", "Kind words <em>from our clients</em>", SOFT)}
-<section class="section"><div class="wrap testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div></section>""",
-     description="What clients including Hudson, Athena and Cover Genius say about M | Academy.")
+page("why-us", "Why choose us", f"""
+{page_head("Why choose us", "Why going small <em>can provide big results</em>", SOFT)}
+<section class="section"><div class="wrap narrow prose">{rest}</div>
+<div class="wrap"><ol class="focus-list">{focus}</ol></div></section>
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Testimonials</p><h2 class="display">Kind words <em>from our clients</em></h2></div></div>
+    <div class="testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div>
+  </div>
+</section>""",
+     active="Why", description="Why a boutique brand consultancy delivers big results, and what clients including Hudson, Athena and Cover Genius say about M | Academy.")
+redirect("testimonials", "why-us/#testimonials")
 
 FORM_ACTION = f"https://formsubmit.co/{FORM_ALIAS or CONTACT_EMAIL}"
 PROJECT_TYPES = ["A new brand", "A brand refresh", "Brand strategy", "Something else"]
