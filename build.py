@@ -198,10 +198,17 @@ DARK = {"#ff0100", "#0064ff", "#111111"}
 LISTED = [c for c in CASES if c[7]]
 
 
+def card_img(img, client):
+    """Card image: a local .webp name or an original Squarespace path. Never silently empty."""
+    tag = img_tag(img if img.endswith(".webp") and "/" not in img else CDN + img, f"{client} by M | Academy")
+    assert tag, f"No card image found for {client}: {img}"
+    return tag
+
+
 def card(c, size=""):
     slug, gal, client, service, text, colour, img, _ = c
     return (f'<a class="card {size}" href="{{R}}{slug}/" style="--c:{colour}">'
-            f'<span class="card-media">{img_tag(CDN + img, "")}</span>'
+            f'<span class="card-media">{card_img(img, client)}</span>'
             f'<span class="card-body"><span class="card-meta">{service}</span>'
             f'<span class="card-title">{client}</span><span class="card-text">{text}</span>'
             f'<span class="card-go" aria-hidden="true">{ARROW}</span></span></a>')
