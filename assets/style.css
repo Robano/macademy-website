@@ -138,7 +138,7 @@ strong { font-weight: 600; }
 .hero h1 { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
 .hero .eyebrow { opacity: .9; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-.hero-home { background-image: url("../images/orig/athena-t-shirt-02-mhfap.webp"); background-position: 62% 18%; }
+.hero-home { background-image: url("../images/orig/athena-hero-01.webp"); background-position: 55% 11%; }
 .hero-work { min-height: 72svh; background-image: url("../images/orig/cover-genius-brand-07-e3myp.webp"); background-position: 60% 40%; }
 
 /* ---------- Page heads (coloured bands) ---------- */
@@ -283,7 +283,7 @@ strong { font-weight: 600; }
   .gallery figcaption { grid-template-columns: 1fr; gap: .25rem; }
   .gallery.grid .wrap { grid-template-columns: repeat(2, 1fr); }
   .section-head { flex-direction: column; align-items: flex-start; }
-  .hero-home { background-position: 70% 15%; }
+  .hero-home { background-image: url("../images/w1200/athena-hero-01.webp"); background-position: 58% 20%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
