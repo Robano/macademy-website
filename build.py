@@ -12,7 +12,7 @@ CONTACT_EMAIL = "rob@macademy.com.au"   # never shown on the site; only used as 
 # The contact form posts to FormSubmit (free, no account). After the first submission FormSubmit emails an
 # activation link to CONTACT_EMAIL and a random alias; paste that alias here to hide the address from the page source.
 FORM_ALIAS = ""
-CF_BEACON_TOKEN = ""   # Cloudflare Web Analytics site token (cookie-free); empty = no analytics
+CF_BEACON_TOKEN = "54d96b07a7fc4b79b64b7111ef56718f"   # Cloudflare Web Analytics site token (cookie-free); empty = no analytics
 CONTACT_PHONE = ""   # <-- optional phone number
 
 SRC = json.load(open(os.path.join(ROOT, "_source/content.json")))
@@ -612,7 +612,7 @@ page("privacy", "Privacy policy", f"""
 <h2>Who we are</h2>
 <p>This website is run by M | Academy Pty Ltd (ACN 667 847 967), a brand consultancy based in Sydney, Australia. We respect your privacy and handle personal information in line with the Australian Privacy Principles.</p>
 <h2>What we collect</h2>
-<p>When you send us an enquiry, we collect your name, email address, company (if you give it), the kind of project you’re interested in and your message. We don’t collect anything else about you through this website, and we don’t use advertising or tracking cookies.</p>
+<p>When you send us an enquiry, we collect your name, email address, company (if you give it), the kind of project you’re interested in and your message. {"Beyond anonymous visit counts (see below), we" if CF_BEACON_TOKEN else "We"} don’t collect anything else about you through this website, and we don’t use advertising or tracking cookies.</p>
 {"<p>We use Cloudflare Web Analytics to count visits and see which pages are popular. It doesn’t use cookies, doesn’t track you across other sites and doesn’t identify you personally.</p>" if CF_BEACON_TOKEN else ""}
 <h2>How we use it</h2>
 <p>We only use your details to reply to your enquiry and talk with you about your project. We won’t sell, rent or trade your information, and we won’t add you to a mailing list without asking.</p>
