@@ -205,12 +205,12 @@ def card(c, size=""):
 
 
 # ======================= HOME =======================
-CLIENT_NAMES = ["AEV", "Alpha Indigo", "ALDI", "Arena", "Athena", "Codafication", "Cover Genius", "CP", "Crunchwork", "dcx",
+CLIENT_NAMES = ["AEV", "Alpha Indigo", "ALDI", "Arena", "Athena", "Codafication", "Connecta", "Cover Genius", "CP", "Crunchwork", "dcx",
                 "Design for Deviants", "Royal Ace Handball League", "Fireglow", "Foxtel", "Greenr", "Hudson",
                 "Lifestyle", "Napoleonic", "Orange Line", "Otivo", "Rental Cover", "Simon Says", "Sokkah Aid",
                 "Strip Tees", "Sydney FC", "Talking2Morrow", "TASK", "Telstra", "Tomorrows", "UNSW", "Urban Grow",
                 "XCover"]
-CLIENT_FILES = ["aev", "alpha-indigo", "aldi", "arena", "athena", "codafication", "cover-genius", "cp", "crunchwork", "dcx",
+CLIENT_FILES = ["aev", "alpha-indigo", "aldi", "arena", "athena", "codafication", "connecta", "cover-genius", "cp", "crunchwork", "dcx",
                 "design-for-deviants", "royal-ace", "fireglow", "foxtel", "greenr", "hudson", "lifestyle", "napoleonic",
                 "orange-line", "otivo", "rental-cover", "simon-says", "sokkah-aid", "strip-tees", "sydney-fc",
                 "talking2morrow", "task", "telstra", "tomorrows", "unsw", "urban-grow", "xcover"]
@@ -269,7 +269,7 @@ home = f"""
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">Clients</p><h2 class="display">Trusted <em>by</em></h2></div></div>
+    <div class="section-head"><div><p class="eyebrow">Selected clients</p></div></div>
     <ul class="logo-grid">{logos}</ul>
   </div>
 </section>"""
