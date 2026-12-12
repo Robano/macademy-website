@@ -163,7 +163,7 @@ def page_head(eyebrow, title, colour, lead="", light=False):
 # ======================= CASE STUDY DATA =======================
 CASES = [
     ("dcx-case-study", "dcx", "dcx", "Brand launch",
-     "A new brand for an Australian cryptocurrency exchange built to feel as trusted as a big bank. Launching soon.",
+     "A new brand, website and institutional platform for an Australian crypto exchange built to feel as trusted as a big bank. Launching soon.",
      "#ffdb00", "dcx-banner.webp", True),
     ("applied-ev-case-study", "applied-ev", "Applied EV", "Strategy, naming and web",
      "Brand strategy, naming and a new website for the Melbourne company building the software behind autonomous vehicles.",
