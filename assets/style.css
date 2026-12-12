@@ -285,3 +285,31 @@ strong { font-weight: 600; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
 .quotes .quote blockquote { font-size: var(--text-lg); line-height: 1.4; }
+
+/* ---------- Enquiry form ---------- */
+.enquiry { display: grid; gap: var(--space-5); }
+.field { display: grid; gap: .45rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.field label, .field legend { font-size: var(--text-sm); font-weight: 600; padding: 0; }
+.opt { font-weight: 400; color: var(--color-ink-muted); }
+.field input[type=text], .field input[type=email], .field textarea {
+  font: inherit; font-size: var(--text-base); color: var(--color-ink); background: var(--color-surface);
+  border: 1.5px solid var(--color-line); border-radius: var(--radius-sm); padding: .85rem 1rem; width: 100%;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.field textarea { resize: vertical; min-height: 9rem; }
+.field input:hover, .field textarea:hover { border-color: #cfcac1; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--color-ink); background: #fff; }
+.field input:user-invalid, .field textarea:user-invalid { border-color: #c4352b; }
+.choice-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice span { display: inline-block; padding: .6rem 1rem; border: 1.5px solid var(--color-line); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 500; transition: all var(--dur-fast); }
+.choice:hover span { border-color: var(--color-ink); }
+.choice input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+.choice input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.enquiry .btn { justify-self: start; cursor: pointer; font-family: inherit; }
+.form-note { margin: 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.footer-cta .btn-light:hover { background: transparent; color: #fff; }
+@media (max-width: 680px) { .field-row { grid-template-columns: 1fr; } }
