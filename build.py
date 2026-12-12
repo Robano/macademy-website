@@ -183,7 +183,7 @@ CASES = [
      "#0064ff", "1f069409-5e85-48d6-8d03-cb01e15869cc/Phone_01.jpg", True),
     ("task-case-study", "task", "TASK", "Brand and website",
      "A new brand, tone of voice and website for The After School Klub.",
-     "#02db00", "1568076099798-9ZRNEA9977GQNFGTR4FA/TASK_web_01.png", False),
+     "#02db00", "1568076099798-9ZRNEA9977GQNFGTR4FA/TASK_web_01.png", True),
     ("strip-tees-case-study", "strip-tees", "Strip Tees", "Brand launch",
      "A name, identity and an entire suite of products for the football fashion label.",
      "#ff0100", "1568179429132-0U6I2MPUHOB7709MUDJM/Bresciano_Still_Standing_09.jpg", False),
@@ -434,11 +434,11 @@ PEOPLE = [
      "Rob has spent more than 25 years creating brands, campaigns and products — as creative director at RBI, 3 mobile and "
      "Cummins&amp;Partners, and leading brand governance across Vodafone Australia. He was named Australian Designer of the Year, "
      "and founded M | Academy in 2015.",
-     ["RBI", "Foxtel", "3 mobile", "Vodafone", "Cummins&amp;Partners"], "headshot-05a.webp", "our-founder"),
+     ["RBI", "Foxtel", "3 mobile", "Vodafone", "Cummins&amp;Partners"], "people-rob.webp", "our-founder"),
     ("lisa", "Lisa Romano", "Digital strategist",
      "Lisa is an award-winning digital product strategist who leads all of M | Academy’s digital strategy projects. "
      "She was Head of Product Strategy and Development at News Corp Australia, helped launch ABC iview, and coaches product teams at General Assembly.",
-     ["News Corp Australia", "ABC", "Foxtel", "Destination NSW", "Circle In"], None, "our-digital-strategist"),
+     ["News Corp Australia", "ABC", "Foxtel", "Destination NSW", "Circle In"], "people-lisa.webp", "our-digital-strategist"),
 ]
 SHOW_PHOTOS = all(p[5] for p in PEOPLE)   # photos appear only when everyone has one, so billing stays equal
 
