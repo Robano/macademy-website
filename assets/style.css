@@ -516,4 +516,3 @@ strong { font-weight: 600; }
   .app-wall .wall-col, .app-phone, .app-screen img { animation: none !important; }
   .app-screen img { transform: translateX(100%) !important; } .app-screen img:last-child { transform: none !important; } }
 
-.about-next { text-align: center; } .about-next .btn { margin-top: var(--space-6); }
