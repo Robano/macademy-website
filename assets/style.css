@@ -487,3 +487,31 @@ strong { font-weight: 600; }
 .screen-view.playing:hover img { animation-play-state: paused; }
 @keyframes page-scroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(var(--end)); } }
 @media (prefers-reduced-motion: reduce) { .gallery .screen-view img { animation: none; } }
+
+/* ---------- dcx app hero: phone over a drifting wall of screens ---------- */
+.app-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin: 0;
+  background: radial-gradient(60% 75% at 50% 50%, #0e6f86 0%, #0e5466 45%, #17313a 100%); }
+.app-wall { position: absolute; left: 50%; top: 50%; width: 150%; display: flex; gap: 2.2%; justify-content: center;
+  transform: translate(-50%, -50%) rotate(-14deg); opacity: .42; }
+.app-wall .wall-col { flex: 0 0 12%; display: flex; flex-direction: column; gap: 1.2vw; animation: wall-drift 90s linear infinite; animation-play-state: paused; }
+.app-wall .wall-col:nth-child(even) { animation-direction: reverse; animation-duration: 110s; }
+.app-wall img { display: block; width: 100%; height: auto; border-radius: 6% / 2.8%; }
+@keyframes wall-drift { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.app-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(30% 45% at 50% 52%, rgba(255,219,0,.28), rgba(255,219,0,0) 70%); }
+.app-phone { position: absolute; z-index: 1; left: 50%; top: 50%; height: 86%; aspect-ratio: 375 / 800;
+  transform: translate(-50%, -50%); padding: 1.1%; padding: min(10px, 1.2cqh); background: #0b1418; border-radius: 13% / 6.2%;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08) inset; animation: phone-float 7s ease-in-out infinite; animation-play-state: paused; }
+.app-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 11% / 5.2%; background: #037995; }
+.app-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%);
+  animation: phone-screen calc(var(--n) * 3.2s) cubic-bezier(.3,.7,.2,1) infinite; animation-delay: calc(var(--i) * 3.2s); animation-play-state: paused; }
+.app-screen img:first-child { transform: none; }
+/* iOS-style push: the next screen slides in over the current one, which eases a little to the left */
+@keyframes phone-screen { 0% { transform: translateX(100%); z-index: 2; } 5% { transform: none; z-index: 2; } 16.6% { transform: none; z-index: 1; }
+  21.6% { transform: translateX(-28%); z-index: 1; } 21.7%, 100% { transform: translateX(100%); z-index: 0; } }
+@keyframes phone-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -52%); } }
+.app-stage.playing .wall-col, .app-stage.playing .app-phone, .app-stage.playing .app-screen img { animation-play-state: running; }
+@media (max-width: 760px) { .app-stage { aspect-ratio: 4 / 5; } .app-wall .wall-col { flex-basis: 22%; } .app-phone { height: 82%; } }
+@media (prefers-reduced-motion: reduce) {
+  .app-wall .wall-col, .app-phone, .app-screen img { animation: none !important; }
+  .app-screen img { transform: translateX(100%) !important; } .app-screen img:last-child { transform: none !important; } }
