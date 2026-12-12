@@ -77,13 +77,13 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64.5 283.5 283.
 
 NAV = [("Why", "why-us/"), ("We", "about/"), ("Work", "work/")]
 FOOTER_COLS = [
-    ("Studio", [("Work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "why-us/#testimonials")]),
-    ("About", [("M | Academy", "about/"), ("Rob Morrison", "about/#rob"), ("Lisa Romano", "about/#lisa")]),
+    ("Explore", [("Our work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "why-us/#testimonials")]),
+    ("About", [("Our studio", "about/"), ("Rob Morrison", "about/#rob"), ("Lisa Romano", "about/#lisa")]),
     ("Contact", [("Start a project", "contact-us/")]),
 ]
 PAGES_BUILT = []
 SCREEN_JS = """
-(function(){var v=document.querySelectorAll('.screen-view');if(!v.length||!('IntersectionObserver' in window))return;
+(function(){var v=document.querySelectorAll('.screen-view,.app-stage');if(!v.length||!('IntersectionObserver' in window))return;
 var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('playing',e.isIntersecting)})},{threshold:.25});
 v.forEach(function(e){o.observe(e)});})();"""
 ANALYTICS = ("\n<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
@@ -162,7 +162,7 @@ var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.p
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e){{var r=e.getBoundingClientRect();if(r.top>innerHeight)e.classList.add('reveal')}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -6% 0px'}});
-els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body else ''}
+els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body or 'app-stage' in body else ''}
 </script>
 </body>
 </html>
@@ -192,7 +192,7 @@ CASES = [
     # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
      "A new identity and visual language for Australia’s newest home loan lender.",
-     "#f84ba0", "athena-bus-wrap-03.webp", True),
+     "#f84ba0", "athena-bus-wrap-04-card.webp", True),
     ("cover-genius-case-study", "cover-genius", "Cover Genius", "Brand refresh",
      "A new brand strategy and a revamped global identity for the international insurance powerhouse.",
      "#ffff00", "cover-genius-nyse.webp", True),
@@ -333,8 +333,31 @@ CORRECTIONS = [
 ]
 
 # Impact stats shown under each case-study header. (value, label); sources listed beneath.
+OG_IMG = {"dcx-case-study": "dcx-purpose.webp"}   # share image when the hero isn't a photo
+
+
+def app_stage(story, wall, alt):
+    """Animated hero: a phone cycling through app screens over a slowly drifting wall of screens."""
+    cols = [wall[i::6] for i in range(6)]
+    col_html = "".join(
+        f'<div class="wall-col">{"".join(f"<img src={chr(34)}{{R}}images/app/{n}.webp{chr(34)} alt={chr(34)}{chr(34)} width=375 height=800 loading=eager decoding=async>" for n in c + c)}</div>'
+        for c in cols)
+    phone = "".join(
+        f'<img src="{{R}}images/app/{n}@2x.webp" alt="" width="375" height="800" style="--i:{k}"{" fetchpriority=high" if k == 0 else ""}>'
+        for k, n in enumerate(story))
+    return (f'\n<section class="case-hero"><div class="wrap"><figure class="app-stage" role="img" aria-label="{alt}" style="--n:{len(story)}">'
+            f'<div class="app-wall" aria-hidden="true">{col_html}</div>'
+            f'<div class="app-phone" aria-hidden="true"><div class="app-screen">{phone}</div></div></figure></div></section>')
+
+
+APP_HERO = {
+    "dcx-case-study": app_stage(
+        ["dcx-app-00", "dcx-app-02", "dcx-app-07", "dcx-app-13", "dcx-app-14", "dcx-app-15"],
+        [f"dcx-app-{i:02d}" for i in (3, 12, 15, 0, 9, 16, 5, 13, 17, 2, 14, 8, 18, 4, 11, 7, 10, 6)],
+        "The dcx app: sign-up, Face ID, buying bitcoin, trading and the portfolio view"),
+}
+
 CASE_HERO = {   # hero shot under the page title: (image, visible caption or "", alt text)
-    "dcx-case-study": ("dcx-purpose.webp", "", "dcx brand purpose, Liberating investments for everyone, beside a smiling woman on an orange background"),
     "applied-ev-case-study": ("aev-web-home.webp", "", "The Applied EV website home page showing an autonomous vehicle on a work site"),
     "athena-case-study": ("athena-ooh-02.webp", "", "Athena home loans poster on a city street at night"),
     "cover-genius-case-study": ("cover-genius-nyse.webp", "The New York Stock Exchange congratulates Cover Genius on raising US$100m backed by Vista Credit Partners.",
@@ -433,7 +456,7 @@ def case_body(i):
     order = [c for c in CASES if c[7]]
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
     light = colour in DARK
-    hero_html = ""
+    hero_html = APP_HERO.get(slug, "")
     if slug in CASE_HERO:
         h_img, h_cap, h_alt, *h_pos = CASE_HERO[slug]
         h_tag = img_tag(h_img, h_alt, eager=True)
@@ -461,7 +484,7 @@ def case_body(i):
 for i, c in enumerate(CASES):
     slug, gal = c[0], c[1]
     intro_text = strip_tags(clean(next(b["v"] for b in blocks(slug) if b["t"] == "html")))
-    og_img = CASE_HERO[slug][0] if slug in CASE_HERO else img_name(SRC["galleries"][gal][0]["assetUrl"])
+    og_img = OG_IMG.get(slug) or CASE_HERO[slug][0] if slug in CASE_HERO or slug in OG_IMG else img_name(SRC["galleries"][gal][0]["assetUrl"])
     page(slug, f"{c[2]} {c[3].lower()}", case_body(i), active="Work", tone="light" if c[5] in DARK else "dark",
          description=intro_text[:155], og={"img": og_img, "eyebrow": c[3], "title": c[2]})
 
@@ -540,14 +563,16 @@ people_html = "".join(f"""
   <details class="person-bio"><summary>Read {p[1].split()[0]}’s full bio</summary><div class="prose">{person_bios[p[0]]}</div></details>
 </article>""" for p in PEOPLE)
 page("about", "About", f"""
-{page_head("About", "About <em>M | Academy</em>", SOFT, "A Sydney brand consultancy creating new brands and resuscitating old ones.")}
+{page_head("About us", "We build new brands. <em>And breathe new life into old ones.</em>", SOFT, "An independent brand consultancy based in Sydney.")}
 <section class="section">
   <div class="wrap split">
     <div><p class="eyebrow">The studio</p><h2 class="display">Two people. <em>Decades of brand building.</em></h2></div>
     <div class="intro-body">
-      <p>M | Academy was founded in Sydney in 2015 by creative director Rob Morrison. Today Rob and digital strategist Lisa Romano work directly with every client, from the first workshop to the final rollout.</p>
-      <p>Between them, they bring experience across advertising, television, publishing, retail and digital products, at places like RBI, Foxtel, 3 mobile, Vodafone, Cummins&amp;Partners, News Corp Australia and the ABC.</p>
-      <p>We’ve launched new brands for companies like Athena, dcx and Alpha Indigo, refreshed established brands like Hudson, and revitalised the Cover Genius brand to take the business into its next stage of global dominance.</p>
+      <p>Founded in 2015, M | Academy brings together creative director Rob Morrison and digital strategist Lisa Romano.</p>
+      <p>We’re deliberately small. When you work with us, you work directly with us, from the first conversation to the final rollout.</p>
+      <p>Our experience spans advertising, television, publishing, retail and digital products, working with RBI, Foxtel, 3 mobile, Vodafone, Cummins&amp;Partners, News Corp Australia and the ABC.</p>
+      <p>We’ve created new brands for Athena, dcx and Alpha Indigo, refreshed established brands like Hudson and reimagined Cover Genius for its next stage of global growth.</p>
+      <p><a class="btn" href="{{R}}work/">Explore our work {ARROW}</a></p>
     </div>
   </div>
 </section>
@@ -556,9 +581,13 @@ page("about", "About", f"""
     <div class="section-head"><div><p class="eyebrow">The people</p><h2 class="display">The people <em>behind the brands</em></h2></div></div>
     <div class="people-grid">{people_html}</div>
   </div>
+</section>
+<section class="section about-next">
+  <div class="wrap"><h2 class="display">What’s next <em>for your brand?</em></h2>
+  <p><a class="btn" href="{{R}}contact-us/">Let’s talk {ARROW}</a></p></div>
 </section>""",
      active="We", description="About M | Academy, the Sydney brand consultancy, and the people behind it: Rob Morrison and Lisa Romano.",
-     og={"img": "hudson-signage-05.webp", "eyebrow": "About", "title": "Two people. <em>Decades of brand building.</em>"})
+     og={"img": "hudson-signage-05.webp", "eyebrow": "About us", "title": "We build new brands. <em>And breathe new life into old ones.</em>"})
 redirect("people", "about/")
 for p in PEOPLE: redirect(p[6], "about/")
 
