@@ -174,7 +174,7 @@ CASES = [
      "#f84ba0", "1567417372124-XJRJKMYOY2ELBQ35E9V2/Athena_OOH_Bus_Wrap.png", True),
     ("cover-genius-case-study", "cover-genius", "Cover Genius", "Brand refresh",
      "A new brand strategy and a revamped global identity for the international insurance powerhouse.",
-     "#ffff00", "1567562749840-N5IRO37T3IZ0WSCYJ58E/Cover_Genius_Brochure_06.png", True),
+     "#ffff00", "cover-genius-nyse.webp", True),
     ("codafication", "codafication-gallery", "Codafication", "Brand strategy",
      "Brand strategy, identity, tone of voice and go-to-market for Codafication’s new product, Crunchwork.",
      "#ffff00", "1618977655958-B0UIWYLC7SRBLH4VX2JY/CrunchworkLaunch-104-1536x1025.jpg", True),
@@ -303,6 +303,10 @@ CORRECTIONS = [
 ]
 
 # Impact stats shown under each case-study header. (value, label); sources listed beneath.
+CASE_HERO = {   # optional hero shot shown under the page title
+    "cover-genius-case-study": ("cover-genius-nyse.webp", "The New York Stock Exchange congratulates Cover Genius on raising US$100m backed by Vista Credit Partners."),
+}
+
 STATS = {
     "applied-ev-case-study": ([("$21m", "funding round in 2022, with Suzuki taking a strategic stake"),
                                ("$30.7m", "equity investment from the National Reconstruction Fund"),
@@ -384,6 +388,7 @@ def case_body(i):
     light = colour in DARK
     return f"""
 {page_head(service, client, colour, intro, light)}
+{f'<section class="case-hero"><div class="wrap"><figure>{img_tag(CASE_HERO[slug][0], CASE_HERO[slug][1], eager=True)}<figcaption>{CASE_HERO[slug][1]}</figcaption></figure></div></section>' if slug in CASE_HERO else ''}
 {stats_strip(slug)}
 <section class="section">
   <div class="wrap case-layout">
