@@ -68,7 +68,7 @@ def strip_tags(h): return html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
 MARK = """<svg class="logo" viewBox="0 0 283.5 213" role="img" aria-label="M | Academy"><g class="p-dark"><polygon points="187.7,154.6 187.7,51.5 143.6,0 143.6,103.1"/><polygon points="95.7,154.6 95.7,51.5 139.9,0 139.9,103.1"/><polygon points="92,154.6 92,51.5 47.9,0 47.9,103.1"/><polygon points="0,154.6 0,51.5 44.2,0 44.2,103.1"/></g><g class="p-light"><polygon points="283.5,154.6 283.5,51.5 239.3,0 239.3,103.1"/><polygon points="191.4,154.6 191.4,51.5 235.6,0 235.6,103.1"/></g><g class="wm"><path d="M28.3,194.5l3.2-16.6l5.3,12l5.5-12l2.9,16.6h-2.4l-1.5-9.3l-4.6,10l-4.4-10l-1.7,9.3H28.3z"/><path d="M101,190.8h-6.6l-1.7,3.7h-2.5l7.6-16.4l7.4,16.4h-2.5L101,190.8z M100,188.6l-2.3-5.2l-2.4,5.2H100z"/><path d="M128,179.9v2.8c-1.3-1.1-2.7-1.7-4.2-1.7c-1.6,0-2.9,0.6-4,1.7c-1.1,1.1-1.6,2.5-1.6,4.2c0,1.6,0.5,3,1.6,4.1 c1.1,1.1,2.4,1.7,4,1.7c0.8,0,1.5-0.1,2.1-0.4c0.3-0.1,0.7-0.3,1-0.5c0.3-0.2,0.7-0.5,1.1-0.8v2.8c-1.3,0.8-2.7,1.1-4.2,1.1 c-2.2,0-4.1-0.8-5.6-2.3c-1.6-1.6-2.3-3.4-2.3-5.6c0-2,0.7-3.7,1.9-5.3c1.6-1.9,3.7-2.8,6.2-2.8 C125.4,178.8,126.7,179.2,128,179.9z"/><path d="M150.6,190.8H144l-1.7,3.7h-2.5l7.6-16.4l7.4,16.4h-2.5L150.6,190.8z M149.7,188.6l-2.3-5.2l-2.4,5.2H149.7z"/><path d="M167,194.5v-15.4h3.2c1.6,0,2.8,0.2,3.7,0.5c1,0.3,1.8,0.8,2.6,1.5c1.6,1.5,2.4,3.4,2.4,5.7c0,2.4-0.8,4.3-2.5,5.8 c-0.8,0.7-1.7,1.2-2.6,1.5c-0.9,0.3-2.1,0.4-3.6,0.4H167z M169.3,192.4h1c1,0,1.9-0.1,2.6-0.3c0.7-0.2,1.3-0.6,1.9-1.1 c1.1-1,1.7-2.4,1.7-4.1c0-1.7-0.6-3.1-1.7-4.1c-1-0.9-2.5-1.4-4.5-1.4h-1V192.4z"/><path d="M200.6,181.3h-6.2v3.7h6v2.2h-6v5.2h6.2v2.2h-8.5v-15.4h8.5V181.3z"/><path d="M213.3,194.5l3.2-16.6l5.3,12l5.5-12l2.9,16.6h-2.4l-1.5-9.3l-4.6,10l-4.4-10l-1.7,9.3H213.3z"/><path d="M246.9,187.9l-5-8.8h2.7l3.5,6.2l3.5-6.2h2.7l-5.1,8.8v6.7h-2.3V187.9z"/><rect x="71.1" y="162.8" width="1" height="50.2"/></g></svg>"""
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64.5 283.5 283.5"><g fill="#231f20"><polygon points="187.7,154.6 187.7,51.5 143.6,0 143.6,103.1"/><polygon points="95.7,154.6 95.7,51.5 139.9,0 139.9,103.1"/><polygon points="92,154.6 92,51.5 47.9,0 47.9,103.1"/><polygon points="0,154.6 0,51.5 44.2,0 44.2,103.1"/></g><g fill="#b3b3b3"><polygon points="283.5,154.6 283.5,51.5 239.3,0 239.3,103.1"/><polygon points="191.4,154.6 191.4,51.5 235.6,0 235.6,103.1"/></g></svg>"""
 
-NAV = [("Work", "work/"), ("About", "our-founder/"), ("Why us", "why-us/")]
+NAV = [("Why", "why-us/"), ("We", "our-founder/"), ("Work", "work/")]
 FOOTER_COLS = [
     ("Studio", [("Work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "testimonials/")]),
     ("People", [("Our founder", "our-founder/"), ("Our digital strategist", "our-digital-strategist/")]),
@@ -105,7 +105,7 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
 </head>
 <body>
@@ -259,6 +259,65 @@ home = f"""
 page("", "", home, active=None, tone="light")
 
 
+
+# ======================= FACT-CHECK CORRECTIONS (Dec 2026) =======================
+# Each (slug, old, new) is applied to the case-study copy; build fails if the old text is missing.
+CORRECTIONS = [
+    ("cover-genius-case-study", "(in just 4 weeks with eBay, Cover Genius enjoyed a 513% growth in warranty revenue). In October 2021, Cover Genius secured partnerships with Amazon (the largest retailer in the world) and Ryanair.",
+     "(within four weeks, eBay saw 513% growth in add-on protection sales). In late 2021, Cover Genius secured partnerships with Amazon (the largest retailer in the world) and Ryanair."),
+    ("cover-genius-case-study", "By February 2022, Cover Genius had sold a staggering 10m policies and was valued at $1b.",
+     "In September 2021, Cover Genius was valued at A$1 billion, and by February 2022 it had sold more than 10 million policies."),
+    ("cover-genius-case-study", "2020: Awarded #1 fastest growing company by the Financial Times.",
+     "2020: Ranked #1 in the Financial Times’ list of the fastest-growing companies in Asia-Pacific."),
+    ("cover-genius-case-study", "2022: Added retail giant Amazon as a partner as well as Ryanair.",
+     "2021: Added retail giant Amazon and Ryanair as partners."),
+    ("athena-case-study", "$345 million in applications in just under a week after the launch.",
+     "$345 million in applications within a week of launch."),
+    ("athena-case-study", "Later that year they raised $70 million — the largest ever Australian-led venture capital round.",
+     "Later that year they raised $70 million — at the time, the largest ever Australian-led venture capital round."),
+    ("codafication", "confidentially clauses", "confidentiality clauses"),
+    ("codafication", "WHO Codification were", "WHO Codafication were"),
+    ("task-case-study", "are one of the fastest-growing providers of child care services for Australian school kids.",
+     "is a fast-growing provider of before and after school care for kids across New South Wales."),
+    ("athena-case-study", "and adverting examples", "and advertising examples"),
+]
+
+# Impact stats shown under each case-study header. (value, label); sources listed beneath.
+STATS = {
+    "athena-case-study": ([("$345m", "in loan applications within a week of launch"), ("$90m", "Series D in 2021 — a record for a locally led round"),
+                           ("$6.8bn+", "in home loans settled by late 2025"), ("~20%", "stake acquired by REA Group in 2024")],
+                          [("CMO", "https://www.cmo.com.au/article/print/658406/athena-we-re-into-mortgage-bondage/"),
+                           ("Broker Daily", "https://brokerdaily.au/lender/15636-athena-announces-90m-funding-round"),
+                           ("Your Mortgage", "https://www.yourmortgage.com.au/home-loan-lenders/athena"),
+                           ("Savings.com.au", "https://www.savings.com.au/home-loans/lenders/athena-home-loans")]),
+    "cover-genius-case-study": ([("US$1.9bn", "valuation after a US$100m raise in 2026"), ("240m", "policies delivered through partner platforms"),
+                                 ("+50%", "revenue growth in 2025"), ("#1", "fastest-growing company in Asia-Pacific (FT, 2020)")],
+                                [("Vista Equity Partners", "https://www.vistaequitypartners.com/?p=21933"),
+                                 ("Capital Law", "https://www.capitallaw.co.uk/news/congratulations-to-cover-genius/")]),
+    "codafication": ([("IAG", "selected Crunchwork for its property claims supply chain"), ("Suncorp", "chose Crunchwork for property claims"),
+                      ("2024", "winner, Guidewire Insurtech Vanguards Pitch Day")],
+                     [("CFOtech", "https://cfotech.com.au/story/iag-taps-codafication-s-crunchwork-to-streamline-claims"),
+                      ("insuranceNEWS", "https://www.insurancenews.com.au/insurtech/suncorp-chooses-crunchwork-for-property-claims"),
+                      ("insuranceNEWS", "https://www.insurancenews.com.au/insurtech/codafication-heads-abroad-as-claims-tech-in-vogue")]),
+    "otivo-case-study": ([("833%", "increase in users after the rebrand"), ("400%+", "increase in revenue"),
+                          ("89%", "of users act on the advice they receive"), ("6", "industry awards won in 2026")], []),
+    "hudson-case-study": ([("23", "countries the new brand launched in"), ("8", "months from brief to global launch")], []),
+    "task-case-study": ([("2013", "founded by two local parents"), ("Dozens", "of school sites across NSW")],
+                        [("Wycliffe Christian School", "https://wycliffe.nsw.edu.au/?p=1700")]),
+}
+
+
+FIXED = set()
+
+def stats_strip(slug):
+    if slug not in STATS: return ""
+    items, srcs = STATS[slug]
+    cells = "".join(f'<div class="stat"><span class="stat-value">{v}</span><span class="stat-label">{l}</span></div>' for v, l in items)
+    src = (' · '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in srcs))
+    src_html = f'<p class="stat-sources">Sources: {src}</p>' if src else ""
+    return f'<section class="impact"><div class="wrap"><p class="eyebrow">Impact</p><div class="stats">{cells}</div>{src_html}</div></section>'
+
+
 # ======================= CASE STUDIES =======================
 def case_body(i):
     slug, gallery, client, service, text, colour, img, listed = CASES[i]
@@ -275,7 +334,12 @@ def case_body(i):
             q = b["v"].split("#block-")[0].strip()
             parts = re.split(r"\n\s*—\s*", q, maxsplit=1)
             quotes.append((parts[0].strip().strip("“”\" "), parts[1].strip().lstrip("​") if len(parts) > 1 else ""))
-    body = "\n".join(sections).replace("and adverting examples", "and advertising examples")
+    body = "\n".join(sections)
+    if intro:
+        for sl, old, new in CORRECTIONS:
+            if sl == slug and old in intro: intro = intro.replace(old, new); FIXED.add((sl, old))
+    for sl, old, new in CORRECTIONS:
+        if sl == slug and old in body: body = body.replace(old, new); FIXED.add((sl, old))
     body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h2>{re.sub("</?(strong|b|em|i)>", "", m.group(1)).strip().capitalize()}</h2>', body, flags=re.S)
     qhtml = "".join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote>'
                     f'{f"<figcaption>{html.escape(w)}</figcaption>" if w else ""}</figure>' for q, w in quotes)
@@ -293,6 +357,7 @@ def case_body(i):
     light = colour in DARK
     return f"""
 {page_head(service, client, colour, intro, light)}
+{stats_strip(slug)}
 <section class="section">
   <div class="wrap case-layout">
     <div class="prose">{body}</div>
@@ -313,6 +378,9 @@ for i, c in enumerate(CASES):
     first_img = img_name(SRC["galleries"][gal][0]["assetUrl"]) or "athena-t-shirt-02-mhfap.webp"
     page(slug, f"{c[2]} {c[3].lower()}", case_body(i), active="Work", tone="light" if c[5] in DARK else "dark",
          description=intro_text[:155], og_image=first_img)
+
+missing = [(a, b[:50]) for a, b, _ in CORRECTIONS if (a, b) not in FIXED]
+assert not missing, f"Corrections not applied: {missing}"
 
 # ======================= WORK =======================
 work = f"""
@@ -349,7 +417,7 @@ page("why-us", "Why choose us", f"""
 {page_head("Why choose us", "Why going small can provide big results", SOFT)}
 <section class="section"><div class="wrap narrow prose">{rest}</div>
 <div class="wrap"><ol class="focus-list">{focus}</ol></div></section>""",
-     active="Why us", description="Why a boutique brand consultancy delivers big results: focus.")
+     active="Why", description="Why a boutique brand consultancy delivers big results: focus.")
 
 t, b = simple("our-founder")
 page("our-founder", "Our founder", f"""
@@ -358,7 +426,7 @@ page("our-founder", "Our founder", f"""
   <div class="portrait">{img_tag('headshot-05a.webp', 'Rob Morrison, founder of M | Academy')}<p class="portrait-cap">Rob Morrison<br><span>Founder &amp; creative director</span></p>
   <a class="text-link" href="{{R}}our-digital-strategist/">Meet our digital strategist {ARROW}</a></div>
   <div class="prose">{b}</div>
-</div></section>""", active="About",
+</div></section>""", active="We",
      description="Rob Morrison, founder of M | Academy, has over 25 years of experience with brands including Apple, Nike, Vodafone and Foxtel.",
      og_image="headshot-05a.webp")
 
@@ -368,7 +436,7 @@ page("our-digital-strategist", "Our digital strategist", f"""
 {page_head("Our digital strategist", "Lisa Romano", SOFT)}
 <section class="section"><div class="wrap narrow prose">{b}
 <p><a class="text-link" href="{{R}}our-founder/">Meet our founder {ARROW}</a></p></div></section>""",
-     active="About", description="Lisa Romano leads digital strategy at M | Academy.")
+     active="We", description="Lisa Romano leads digital strategy at M | Academy.")
 
 quotes = []
 for bb in blocks("testimonials"):
