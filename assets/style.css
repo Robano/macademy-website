@@ -13,7 +13,7 @@
   --color-focus: #2f6bff;
 
   /* type */
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -228,6 +228,21 @@ strong { font-weight: 600; }
 .contact-big:hover { opacity: .7; }
 .contact-card .muted { margin-top: var(--space-5); }
 
+/* ---------- Display type (Fraunces) ---------- */
+.display, .hero h1, .page-head h1, .card-title, .quote blockquote, .prose .lead, .next-title, .footer-title, .contact-big, .focus-num, .stat-value {
+  font-weight: 300; letter-spacing: -0.025em; font-optical-sizing: auto;
+}
+.display em, .hero h1 em { font-weight: 300; }
+
+/* ---------- Impact stats ---------- */
+.impact { padding: clamp(2.5rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--color-line); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-5) var(--space-6); }
+.stat { display: grid; gap: .4rem; align-content: start; border-top: 2px solid var(--color-ink); padding-top: var(--space-4); }
+.stat-value { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; }
+.stat-label { font-size: var(--text-sm); color: var(--color-ink-muted); max-width: 26ch; line-height: 1.45; }
+.stat-sources { margin: var(--space-5) 0 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
+.stat-sources a { color: inherit; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--color-footer); color: #fff; padding: var(--section) 0 var(--space-6); }
 .footer-cta { padding-bottom: var(--space-8); border-bottom: 1px solid rgba(255,255,255,.14); }
@@ -256,7 +271,7 @@ strong { font-weight: 600; }
 @media (max-width: 680px) {
   :root { --header-h: 64px; }
   .logo { width: 68px; } .scrolled .logo { width: 60px; }
-  .nav a:not(.nav-cta):not([href*="work"]) { display: none; }
+  .nav a:not(.nav-cta) { font-size: var(--text-xs); }
   .nav-cta { padding: .45rem .85rem !important; font-size: var(--text-xs) !important; }
   .card-grid, .testimonial-grid, .focus-list { grid-template-columns: 1fr; }
   .logo-grid { grid-template-columns: repeat(3, 1fr); }
@@ -269,3 +284,4 @@ strong { font-weight: 600; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
+.quotes .quote blockquote { font-size: var(--text-lg); line-height: 1.4; }
