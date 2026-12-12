@@ -3488,24 +3488,16 @@
     "body": ""
    },
    {
-    "assetUrl": "dcx-web-home.webp",
+    "assetUrl": "dcx-web-full.webp",
     "title": "Website",
-    "body": "<p>Crypto you can count on.</p>"
+    "body": "<p>Crypto you can count on.</p>",
+    "scroll": true
    },
    {
-    "assetUrl": "dcx-web-features.webp",
-    "title": "Website",
-    "body": ""
-   },
-   {
-    "assetUrl": "dcx-web-learn.webp",
-    "title": "Website",
-    "body": ""
-   },
-   {
-    "assetUrl": "dcx-crypto-coach.webp",
+    "assetUrl": "dcx-coach-full.webp",
     "title": "Crypto Coach",
-    "body": "<p>Plain-English guides for first-time investors.</p>"
+    "body": "<p>Plain-English guides for first-time investors.</p>",
+    "scroll": true
    },
    {
     "assetUrl": "dcx-app-social.webp",
@@ -3513,19 +3505,10 @@
     "body": ""
    },
    {
-    "assetUrl": "dcx-prime-home.webp",
+    "assetUrl": "dcx-prime-full.webp",
     "title": "dcx prime",
-    "body": "<p>The platform for institutional investors.</p>"
-   },
-   {
-    "assetUrl": "dcx-prime-services.webp",
-    "title": "dcx prime",
-    "body": ""
-   },
-   {
-    "assetUrl": "dcx-prime-stats.webp",
-    "title": "dcx prime",
-    "body": ""
+    "body": "<p>The platform for institutional investors.</p>",
+    "scroll": true
    }
   ],
   "applied-ev": [
