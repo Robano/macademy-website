@@ -456,3 +456,4 @@ strong { font-weight: 600; }
 .logo-grid li { height: auto; width: auto; display: block; }
 .logo-grid img { width: var(--w); height: auto; max-width: none; max-height: none; }
 @media (max-width: 680px) { .logo-grid { font-size: 24px; gap: .8em 1.2em; } .logo-grid li { height: auto; } }
+.section-head + .logo-grid { padding-top: 0; }
