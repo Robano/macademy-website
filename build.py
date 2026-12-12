@@ -387,8 +387,7 @@ def case_body(i):
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
     light = colour in DARK
     return f"""
-{page_head(service, client, colour, intro, light)}
-{f'<section class="case-hero"><div class="wrap"><figure>{img_tag(CASE_HERO[slug][0], CASE_HERO[slug][1], eager=True)}<figcaption>{CASE_HERO[slug][1]}</figcaption></figure></div></section>' if slug in CASE_HERO else ''}
+{page_head(service, client, colour, intro, light)}{f'\n<section class="case-hero"><div class="wrap"><figure>{img_tag(CASE_HERO[slug][0], CASE_HERO[slug][1], eager=True)}<figcaption>{CASE_HERO[slug][1]}</figcaption></figure></div></section>' if slug in CASE_HERO else ''}
 {stats_strip(slug)}
 <section class="section">
   <div class="wrap case-layout">
