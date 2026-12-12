@@ -110,6 +110,7 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -135,7 +136,12 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
   </div>
 </footer>
 <script>
-(function(){{var h=document.querySelector('.site-header');function s(){{h.classList.toggle('scrolled',window.scrollY>24)}}s();window.addEventListener('scroll',s,{{passive:true}});}})();
+(function(){{var h=document.querySelector('.site-header');function s(){{h.classList.toggle('scrolled',window.scrollY>24)}}s();window.addEventListener('scroll',s,{{passive:true}});
+var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.person,.quote,.section-head,.split>*,.spec-list,.logo-grid,.testimonial-grid .quote');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(function(e){{var r=e.getBoundingClientRect();if(r.top>innerHeight)e.classList.add('reveal')}});
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -6% 0px'}});
+els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();
 </script>
 </body>
 </html>
@@ -192,7 +198,7 @@ def card(c, size=""):
             f'<span class="card-media">{img_tag(CDN + img, "")}</span>'
             f'<span class="card-body"><span class="card-meta">{service}</span>'
             f'<span class="card-title">{client}</span><span class="card-text">{text}</span>'
-            f'<span class="card-link">View case study {ARROW}</span></span></a>')
+            f'<span class="card-go" aria-hidden="true">{ARROW}</span></span></a>')
 
 
 # ======================= HOME =======================
@@ -233,7 +239,7 @@ home = f"""
     <div class="intro-body">
       <p>We do this by being experts at understanding and creating visual languages, drawing on more than 25 years in advertising, television, retail, merchandise, publishing and new technology.</p>
       <p>Along the way we’ve won several major awards, including Australian Designer of the Year. But our true measure of success is positively transforming our clients’ brands by getting to the heart of <strong>who</strong> they are, <strong>what</strong> they do, and <strong>why</strong> they do it.</p>
-      <ul class="chips" aria-label="Our specialties">{''.join(f'<li>{s}</li>' for s in SPECIALTIES)}</ul>
+      <ol class="spec-list" aria-label="Our specialties">{''.join(f'<li><span>{i:02d}</span>{s}</li>' for i, s in enumerate(SPECIALTIES, 1))}</ol>
     </div>
   </div>
 </section>
@@ -469,7 +475,7 @@ for p in PEOPLE: redirect(p[6], "people/")
 quotes = []
 for bb in blocks("testimonials"):
     if bb["t"] == "quote":
-        q, _, w = bb["v"].split("#block-")[0].strip().partition("—")
+        q, _, w = bb["v"].split("#block-")[0].strip().rpartition("—")
         quotes.append((q.strip().strip("“”\" "), re.sub(r"\s+,", ",", w.strip())))
 page("testimonials", "Testimonials", f"""
 {page_head("Testimonials", "Kind words <em>from our clients</em>", SOFT)}
