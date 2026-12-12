@@ -216,7 +216,7 @@ CLIENT_FILES = ["aev", "alpha-indigo", "aldi", "arena", "athena", "codafication"
                 "talking2morrow", "task", "telstra", "tomorrows", "unsw", "urban-grow", "xcover"]
 def logo_li(i):
     """Equal visual weight: every logo gets roughly the same area, so wide wordmarks
-    become shorter and square marks taller (width = 1em x aspect^0.55)."""
+    become shorter and square marks taller (width = 1em x aspect^0.4)."""
     from PIL import Image
     f = CLIENT_FILES[i]
     svg = os.path.join(ROOT, f"images/clients/{f}.svg")
@@ -225,7 +225,7 @@ def logo_li(i):
         w, h = float(vb.group(1)), float(vb.group(2)); src = f"{f}.svg"
     else:
         w, h = Image.open(os.path.join(ROOT, f"images/clients/{f}.png")).size; src = f"{f}.png"
-    em = round((w / h) ** 0.55, 3)
+    em = round((w / h) ** 0.4, 3)
     return (f'<li><img src="{{R}}images/clients/{src}" alt="{CLIENT_NAMES[i]}" width="{round(w)}" height="{round(h)}" '
             f'style="--w:{em}em" loading="lazy"></li>')
 logos = "".join(logo_li(i) for i in range(len(CLIENT_FILES)))
