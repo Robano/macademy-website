@@ -475,3 +475,15 @@ strong { font-weight: 600; }
 /* Labels on coloured bands use full-strength ink so they pass WCAG AA contrast on every client colour */
 .page-head .eyebrow, .next-project .eyebrow { opacity: 1; }
 .next-project.on-dark { color: #fff; }
+
+/* ---------- Scrolling website screens (16:9) ---------- */
+.screen { border: 1px solid var(--color-line); background: #fff; }
+.screen-bar { display: flex; gap: 6px; align-items: center; height: clamp(22px, 2.2vw, 32px); padding: 0 12px; background: #ece9e3; border-bottom: 1px solid var(--color-line); }
+.screen-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfcac1; }
+.screen-view { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; }
+.gallery .screen-view img { display: block; width: 100%; height: auto; border-radius: 0; background: none; will-change: transform;
+  animation: page-scroll 34s ease-in-out infinite alternate; animation-play-state: paused; }
+.screen-view.playing img { animation-play-state: running; }
+.screen-view.playing:hover img { animation-play-state: paused; }
+@keyframes page-scroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(var(--end)); } }
+@media (prefers-reduced-motion: reduce) { .gallery .screen-view img { animation: none; } }
