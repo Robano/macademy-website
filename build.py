@@ -8,7 +8,10 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "macademy.com.au"
-CONTACT_EMAIL = "rob@macademy.com.au"   # <-- add the contact email address here, e.g. "name@macademy.com.au"
+CONTACT_EMAIL = "rob@macademy.com.au"   # never shown on the site; only used as the form's delivery address
+# The contact form posts to FormSubmit (free, no account). After the first submission FormSubmit emails an
+# activation link to CONTACT_EMAIL and a random alias; paste that alias here to hide the address from the page source.
+FORM_ALIAS = ""
 CONTACT_PHONE = ""   # <-- optional phone number
 
 SRC = json.load(open(os.path.join(ROOT, "_source/content.json")))
@@ -88,7 +91,7 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
                    for h, links in FOOTER_COLS)
     full_title = f"{title} — M | Academy" if title else "M | Academy — Words. Pictures. Brands."
     desc = description or "Sydney brand consultancy creating new brands and resuscitating old ones."
-    mail = f'<a class="cta-mail" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL} {ARROW}</a>' if CONTACT_EMAIL else ""
+    mail = f'<a class="btn btn-light" href="{href('contact-us/')}">Start a project {ARROW}</a>'
     doc = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -448,16 +451,37 @@ page("testimonials", "Testimonials", f"""
 <section class="section"><div class="wrap testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div></section>""",
      description="What clients including Hudson, Athena and Cover Genius say about M | Academy.")
 
-contact_lines = []
-if CONTACT_EMAIL: contact_lines.append(f'<a class="contact-big" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>')
-if CONTACT_PHONE: contact_lines.append(f'<a class="contact-big" href="tel:{CONTACT_PHONE.replace(" ", "")}">{CONTACT_PHONE}</a>')
+FORM_ACTION = f"https://formsubmit.co/{FORM_ALIAS or CONTACT_EMAIL}"
+PROJECT_TYPES = ["A new brand", "A brand refresh", "Brand strategy", "Something else"]
+contact_form = f"""
+<form class="enquiry" action="{FORM_ACTION}" method="POST">
+  <input type="hidden" name="_subject" value="New enquiry from macademy.com.au">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://{DOMAIN}/contact-us/thanks/">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="field-row">
+    <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+  </div>
+  <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+  <fieldset class="field">
+    <legend>What can we help with?</legend>
+    <div class="choice-row">{''.join(f'<label class="choice"><input type="radio" name="project" value="{t}"{" required" if i == 0 else ""}><span>{t}</span></label>' for i, t in enumerate(PROJECT_TYPES))}</div>
+  </fieldset>
+  <div class="field"><label for="f-msg">Tell us about your brand</label><textarea id="f-msg" name="message" rows="6" required placeholder="What you do, what you need, and any timing we should know about."></textarea></div>
+  <button class="btn" type="submit">Send message {ARROW}</button>
+  <p class="form-note">We’ll reply within a couple of business days. Your details are only used to respond to your enquiry.</p>
+</form>"""
 page("contact-us", "Contact", f"""
 {page_head("Contact", "Let’s talk about your brand", SOFT, "Whether you’re launching something new or breathing life into something old, we’d love to hear about it.")}
-<section class="section"><div class="wrap narrow contact-card">
-<p class="eyebrow">Email Rob directly</p>
-{''.join(contact_lines)}
-<p class="muted">Based in Sydney, Australia. We usually reply within a couple of business days.</p>
-</div></section>""", active="Contact", description="Get in touch with M | Academy, a brand consultancy in Sydney.")
+<section class="section"><div class="wrap narrow">{contact_form}</div></section>""", active="Contact",
+     description="Tell M | Academy about your brand. A Sydney brand consultancy creating new brands and resuscitating old ones.")
+
+page("contact-us/thanks", "Thanks", f"""
+{page_head("Message sent", "Thanks — we’ve got your message", SOFT, "We’ll be in touch within a couple of business days. In the meantime, have a look through some recent work.")}
+<section class="section"><div class="wrap narrow"><a class="btn" href="{{R}}work/">See our work {ARROW}</a> <a class="btn btn-ghost" href="{{R}}">Back to home</a></div></section>""",
+     description="Thanks for getting in touch with M | Academy.")
+PAGES_BUILT.remove("contact-us/thanks")
 
 # ======================= 404, sitemap, misc =======================
 page("404-tmp", "Page not found", f"""
