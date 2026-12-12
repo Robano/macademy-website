@@ -192,7 +192,7 @@ CASES = [
     # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
      "A new identity and visual language for Australia’s newest home loan lender.",
-     "#f84ba0", "1567417372124-XJRJKMYOY2ELBQ35E9V2/Athena_OOH_Bus_Wrap.png", True),
+     "#f84ba0", "athena-bus-wrap-03.webp", True),
     ("cover-genius-case-study", "cover-genius", "Cover Genius", "Brand refresh",
      "A new brand strategy and a revamped global identity for the international insurance powerhouse.",
      "#ffff00", "cover-genius-nyse.webp", True),
