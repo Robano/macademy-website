@@ -2260,6 +2260,14 @@
     "https://images.squarespace-cdn.com/content/v1/56d91f31356fb0f88657dce4/1670199799147-A1GZ40F0REI496YJHJNT/Icons_01.png",
     "https://images.squarespace-cdn.com/content/v1/56d91f31356fb0f88657dce4/1670199632702-ESHPD50ZB1L8AP3KI9BS/Illustrations_01.png"
    ]
+  },
+  "dcx-case-study": {
+   "blocks": [
+    {
+     "t": "html",
+     "v": "<h1>A new brand for dcx, an Australian cryptocurrency exchange built to feel as trusted as a big bank. Launching soon.</h1>\n<h3>The challenge</h3>\n<p>Cryptocurrencies have been around for more than a decade, but a lack of clarity about how they work, poorly executed exchange sites and fears of fraud have put many Australians off.</p>\n<p>dcx set out to capture this untapped market with a more reputable platform — one that feels secure, professional, stable and trusted, like a big bank. They needed a creative partner to define the new brand, the website and the marketing collateral to launch it.</p>\n<h3>Our approach</h3>\n<p>We started with why. We distilled the brand into a single purpose — <strong>liberating investments for everyone</strong> — and a brand promise to match: <strong>Crypto you can count on</strong>.</p>\n<p>From there we built the strategic foundations: four brand principles (professional, simple, accessible and helpful) to guide every decision, unique selling points to keep the story consistent, and a personality drawn from the Sage and Innocent archetypes.</p>\n<p>The tone of voice is friendly, genuine and experienced — a mentor rather than a faceless corporation. It comes with writing rules, a glossary of everyday words, a naming structure for sub-brands and social channels, and rewritten homepage and help copy that explains crypto in plain English.</p>\n<h3>The identity</h3>\n<p>In a category full of dark, hyper-masculine brands, dcx is a breath of fresh air. Soft, beachy colours — Sun, Sunset, Sky and Sea — feel bright, clean and optimistic, while the stylised wings in the logo represent the brand’s freedom-loving purpose.</p>\n<p>The shapes and colours of the logo form a flexible visual language, supported by Plus Jakarta Sans, warm and natural photography, a custom icon set, and templates for web, social, print and stationery.</p>\n<h3>The result</h3>\n<p>A complete brand book covering strategy, tone of voice, identity and visual language, ready for launch. dcx is launching soon.</p>"
+    }
+   ]
   }
  },
  "galleries": {
@@ -3398,6 +3406,68 @@
     "assetUrl": "https://images.squarespace-cdn.com/content/v1/56d91f31356fb0f88657dce4/1585195811037-011GZBKXYYLIE3JI0IR9/XCover_logo_grey.png",
     "w": "591x609",
     "url": "/clients/3mfzwsotovwlri1ww17n0dmzbtjroe"
+   }
+  ],
+  "dcx": [
+   {
+    "assetUrl": "dcx-brand-book.webp",
+    "title": "Brand book",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-purpose.webp",
+    "title": "Brand purpose",
+    "body": "<p>Liberating investments for everyone.</p>"
+   },
+   {
+    "assetUrl": "dcx-logo.webp",
+    "title": "Logo",
+    "body": "<p>The stylised wings represent freedom.</p>"
+   },
+   {
+    "assetUrl": "dcx-brand-in-use.webp",
+    "title": "Brand in use",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-colours.webp",
+    "title": "Colour palette",
+    "body": "<p>Sun, Sunset, Sky and Sea.</p>"
+   },
+   {
+    "assetUrl": "dcx-brand-devices.webp",
+    "title": "Brand devices",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-typography.webp",
+    "title": "Typography",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-photography.webp",
+    "title": "Photography",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-magazine-cover.webp",
+    "title": "Investing magazine",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-magazine.webp",
+    "title": "Magazine spreads",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-iconography.webp",
+    "title": "Iconography",
+    "body": ""
+   },
+   {
+    "assetUrl": "dcx-digital.webp",
+    "title": "Digital components",
+    "body": ""
    }
   ]
  },
