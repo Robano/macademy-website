@@ -41,7 +41,7 @@ def img_tag(url_or_name, alt="", cls="", eager=False, r="{R}", sizes="(max-width
     lazy = "" if eager else ' loading="lazy" decoding="async"'
     # Smaller copies for phones (images/w800, images/w1200), resized from images/orig
     src_set = [f"{r}images/w{v}/{name} {v}w" for v in (800, 1200) if os.path.exists(os.path.join(ROOT, f"images/w{v}", name))]
-    srcset = f' srcset="{", ".join(src_set + [f"{r}images/orig/{name} {round(w * s)}w"])}" sizes="{sizes}"' if src_set and w else ""
+    srcset = f' srcset="{", ".join(src_set + [f"{r}images/orig/{name} {w}w"])}" sizes="{sizes}"' if src_set and w else ""
     return f'<img src="{r}images/orig/{name}"{srcset} alt="{html.escape(alt, quote=True)}"{wh}{c}{lazy}>'
 
 
@@ -82,6 +82,10 @@ FOOTER_COLS = [
     ("Contact", [("Start a project", "contact-us/")]),
 ]
 PAGES_BUILT = []
+SCREEN_JS = """
+(function(){var v=document.querySelectorAll('.screen-view');if(!v.length||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('playing',e.isIntersecting)})},{threshold:.25});
+v.forEach(function(e){o.observe(e)});})();"""
 ANALYTICS = ("\n<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
              f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>") if CF_BEACON_TOKEN else ""
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -158,7 +162,7 @@ var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.p
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e){{var r=e.getBoundingClientRect();if(r.top>innerHeight)e.classList.add('reveal')}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -6% 0px'}});
-els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();
+els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body else ''}
 </script>
 </body>
 </html>
@@ -417,8 +421,14 @@ def case_body(i):
         tag = img_tag(it["assetUrl"], alt)
         if not tag: continue
         if slug in CASE_HERO and f'/{CASE_HERO[slug][0]}"' in tag: continue   # already shown as the hero
+        if it.get("scroll"):   # full-length web page shown scrolling inside a 16:9 browser screen
+            w, h = DIMS[img_name(it["assetUrl"]) or it["assetUrl"]]
+            end = round((1 - (9 / 16) * (w / h)) * 100, 3)
+            tag = tag.replace("<img ", f'<img style="--end:-{end}%" ', 1)
+            tag = (f'<div class="screen"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>'
+                   f'<div class="screen-view">{tag}</div></div>')
         fc = (f'<figcaption>{f"<span class=fig-title>{html.escape(t.capitalize() if t.isupper() else t)}</span>" if t else ""}{cap}</figcaption>' if (t or cap) else "")
-        figs.append(f"<figure>{tag}{fc}</figure>")
+        figs.append(f"<figure{' class=screen-fig' if it.get('scroll') else ''}>{tag}{fc}</figure>")
     # next project (cycles through listed work; unlisted pages point to the first listed)
     order = [c for c in CASES if c[7]]
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
