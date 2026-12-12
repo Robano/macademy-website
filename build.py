@@ -592,18 +592,36 @@ for bb in blocks("testimonials"):
     if bb["t"] == "quote":
         q, _, w = bb["v"].split("#block-")[0].strip().rpartition("—")
         quotes.append((q.strip().strip("“”\" "), re.sub(r"\s+,", ",", w.strip())))
+WHY_FOCUS = [
+    ("Focus on you", "Your brand isn’t competing with a hundred others for our attention. We deliberately take on fewer projects so we can give more to yours."),
+    ("Focus on your budget", "You’re paying for strategy, ideas and design. Not unnecessary overheads or a fancy reception desk. More of your budget goes towards the work that matters."),
+    ("Focus on your brand", "We spend our time thinking about your brand, not managing an agency, sitting in internal meetings or choosing the new kitchen cabinets."),
+    ("Focus on listening", "You talk directly to the people doing the work. We listen, ask questions and work closely with you. Nothing gets lost in translation."),
+    ("Focus on experience", "The people you meet on day one bring decades of experience to every stage of your project. We don’t pitch with the A-team and deliver with the B-team."),
+    ("Focus on results", "Fewer processes, fewer approvals and fewer hoops to jump through. More time for good thinking, great ideas and better results."),
+]
+TESTIMONIALS = [
+    ("We were delighted to work with Rob. Not only was his work excellent, he was a pleasure to work with — consultative, creative, responsive, timely and strategic.",
+     "Katy Knowles", "Chief Marketing Officer, APAC, Hudson"),
+    ("Rob has been amazing and we’re thrilled with the outcome. We can’t wait to launch the new brand!",
+     "Esse Turnbull", "Experience Director, Athena"),
+    ("We engaged M | Academy to assist us with a company-wide brand and visual identity refresh. Rob’s understanding of branding, and his ability to extract our DNA, Vision and Purpose from multiple stakeholders (including our founders) was first class. He then worked with our marketing and design functions to translate that into our newly refreshed visual identity. We couldn’t have been happier with the process and outcome that was provided by M | Academy.",
+     "Luke Targett", "Head of Marketing, Cover Genius"),
+]
+focus = "".join(f'<li><span class="focus-num">{n:02d}</span><h3 class="focus-title">{t}</h3><p>{d}</p></li>' for n, (t, d) in enumerate(WHY_FOCUS, 1))
 page("why-us", "Why choose us", f"""
-{page_head("Why choose us", "Why going small <em>can provide big results</em>", SOFT)}
-<section class="section"><div class="wrap narrow prose">{rest}</div>
+{page_head("Why choose us", "Small by choice. <em>Big on results.</em>", SOFT)}
+<section class="section"><div class="wrap narrow prose">
+<p>By keeping our studio small, we can give your brand more of our time, attention and experience, without the unnecessary layers of a big agency. No fancy offices or boardrooms with a view. Just fresh thinking, great ideas and something we believe every brand deserves: focus.</p></div>
 <div class="wrap"><ol class="focus-list">{focus}</ol></div></section>
 <section class="section" id="testimonials">
   <div class="wrap">
     <div class="section-head"><div><p class="eyebrow">Testimonials</p><h2 class="display">Kind words <em>from our clients</em></h2></div></div>
-    <div class="testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div>
+    <div class="testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{q}”</blockquote><figcaption><strong>{n}</strong><span>{r}</span></figcaption></figure>' for q, n, r in TESTIMONIALS)}</div>
   </div>
 </section>""",
-     active="Why", description="Why a boutique brand consultancy delivers big results, and what clients including Hudson, Athena and Cover Genius say about M | Academy.",
-     og={"img": "athena-ooh-02.webp", "eyebrow": "Why M | Academy", "title": "Why going small can provide <em>big results.</em>"})
+     active="Why", description="Small by choice, big on results: why a focused brand consultancy delivers, and what clients including Hudson, Athena and Cover Genius say about M | Academy.",
+     og={"img": "athena-ooh-02.webp", "eyebrow": "Why choose us", "title": "Small by choice. <em>Big on results.</em>"})
 redirect("testimonials", "why-us/#testimonials")
 
 FORM_ACTION = f"https://formsubmit.co/{FORM_ALIAS or CONTACT_EMAIL}"
