@@ -12,6 +12,7 @@ CONTACT_EMAIL = "rob@macademy.com.au"   # never shown on the site; only used as 
 # The contact form posts to FormSubmit (free, no account). After the first submission FormSubmit emails an
 # activation link to CONTACT_EMAIL and a random alias; paste that alias here to hide the address from the page source.
 FORM_ALIAS = ""
+CF_BEACON_TOKEN = ""   # Cloudflare Web Analytics site token (cookie-free); empty = no analytics
 CONTACT_PHONE = ""   # <-- optional phone number
 
 SRC = json.load(open(os.path.join(ROOT, "_source/content.json")))
@@ -29,7 +30,7 @@ def img_name(url):
     return None
 
 
-def img_tag(url_or_name, alt="", cls="", eager=False, r="{R}"):
+def img_tag(url_or_name, alt="", cls="", eager=False, r="{R}", sizes="(max-width: 760px) 100vw, 1400px"):
     name = url_or_name if url_or_name.endswith(".webp") and "/" not in url_or_name else img_name(url_or_name)
     if not name:
         return ""
@@ -38,7 +39,10 @@ def img_tag(url_or_name, alt="", cls="", eager=False, r="{R}"):
     wh = f' width="{round(w * s)}" height="{round(h * s)}"' if w else ""
     c = f' class="{cls}"' if cls else ""
     lazy = "" if eager else ' loading="lazy" decoding="async"'
-    return f'<img src="{r}images/orig/{name}" alt="{html.escape(alt, quote=True)}"{wh}{c}{lazy}>'
+    # Smaller copies for phones (images/w800, images/w1200), resized from images/orig
+    src_set = [f"{r}images/w{v}/{name} {v}w" for v in (800, 1200) if os.path.exists(os.path.join(ROOT, f"images/w{v}", name))]
+    srcset = f' srcset="{", ".join(src_set + [f"{r}images/orig/{name} {round(w * s)}w"])}" sizes="{sizes}"' if src_set and w else ""
+    return f'<img src="{r}images/orig/{name}"{srcset} alt="{html.escape(alt, quote=True)}"{wh}{c}{lazy}>'
 
 
 # ---------- HTML cleaning: keep only simple, semantic markup from Squarespace blocks ----------
@@ -78,10 +82,15 @@ FOOTER_COLS = [
     ("Contact", [("Start a project", "contact-us/")]),
 ]
 PAGES_BUILT = []
+ANALYTICS = ("\n<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+             f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>") if CF_BEACON_TOKEN else ""
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
-def page(slug, title, body, *, active=None, tone="dark", description="", og_image="athena-t-shirt-02-mhfap.webp"):
+OG_JOBS = []   # (og file stem, source image, eyebrow, title) -> rendered to images/og/*.jpg by make_og.py
+
+
+def page(slug, title, body, *, active=None, tone="dark", description="", og=None):
     """tone = colour of header text before scrolling: 'light' over photos/dark bands, 'dark' over light bands."""
     depth = slug.count("/") + (1 if slug else 0)
     r = "../" * depth
@@ -91,6 +100,8 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
                    for h, links in FOOTER_COLS)
     full_title = f"{title} — M | Academy" if title else "M | Academy — Words. Pictures. Brands."
     desc = description or "Sydney brand consultancy creating new brands and resuscitating old ones."
+    og_stem = (og.get("stem") or slug.replace("/", "-") or "home") if og else "home"
+    if og: OG_JOBS.append((og_stem, og["img"], og.get("eyebrow", ""), og.get("title", "")))
     mail = f'<a class="btn btn-light" href="{href('contact-us/')}">Start a project {ARROW}</a>'
     doc = f"""<!DOCTYPE html>
 <html lang="en-AU">
@@ -102,13 +113,19 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://{DOMAIN}/{slug + '/' if slug else ''}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="M | Academy">
+<meta property="og:locale" content="en_AU">
+<meta property="og:url" content="https://{DOMAIN}/{slug + '/' if slug else ''}">
 <meta property="og:title" content="{html.escape(full_title, quote=True)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
-<meta property="og:image" content="https://{DOMAIN}/images/orig/{og_image}">
+<meta property="og:image" content="https://{DOMAIN}/images/og/{og_stem}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(full_title, quote=True)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="{r}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -132,9 +149,9 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
       <a class="footer-brand" href="{href('')}" aria-label="M | Academy home">{MARK}</a>
       {cols}
     </div>
-    <p class="legal">© M | Academy Pty Ltd · ACN 667 847 967 · Sydney, Australia</p>
+    <p class="legal">© M | Academy Pty Ltd · ACN 667 847 967 · Sydney, Australia · <a href="{href('privacy/')}">Privacy</a></p>
   </div>
-</footer>
+</footer>{ANALYTICS}
 <script>
 (function(){{var h=document.querySelector('.site-header');function s(){{h.classList.toggle('scrolled',window.scrollY>24)}}s();window.addEventListener('scroll',s,{{passive:true}});
 var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.person,.quote,.section-head,.split>*,.spec-list,.logo-grid,.testimonial-grid .quote');
@@ -194,13 +211,14 @@ CASES = [
      "A name, identity and an entire suite of products for the football fashion label.",
      "#ff0100", "1568179429132-0U6I2MPUHOB7709MUDJM/Bresciano_Still_Standing_09.jpg", False),
 ]
-DARK = {"#ff0100", "#0064ff", "#111111"}
+DARK = {"#0064ff", "#111111"}   # bands that need white text (Strip Tees red reads better with dark text for contrast)
 LISTED = [c for c in CASES if c[7]]
 
 
 def card_img(img, client):
     """Card image: a local .webp name or an original Squarespace path. Never silently empty."""
-    tag = img_tag(img if img.endswith(".webp") and "/" not in img else CDN + img, f"{client} by M | Academy")
+    tag = img_tag(img if img.endswith(".webp") and "/" not in img else CDN + img, f"{client} by M | Academy",
+                  sizes="(max-width: 760px) 100vw, 50vw")
     assert tag, f"No card image found for {client}: {img}"
     return tag
 
@@ -283,7 +301,8 @@ home = f"""
     <ul class="logo-grid">{logos}</ul>
   </div>
 </section>"""
-page("", "", home, active=None, tone="light")
+page("", "", home, active=None, tone="light",
+     og={"img": "athena-t-shirt-02-mhfap.webp", "eyebrow": "Words. Pictures. Brands.", "title": "Creating new brands — <em>and resuscitating old ones.</em>"})
 
 
 
@@ -310,8 +329,18 @@ CORRECTIONS = [
 ]
 
 # Impact stats shown under each case-study header. (value, label); sources listed beneath.
-CASE_HERO = {   # optional hero shot shown under the page title
-    "cover-genius-case-study": ("cover-genius-nyse.webp", "The New York Stock Exchange congratulates Cover Genius on raising US$100m backed by Vista Credit Partners."),
+CASE_HERO = {   # hero shot under the page title: (image, visible caption or "", alt text)
+    "dcx-case-study": ("dcx-purpose.webp", "", "dcx brand purpose, Liberating investments for everyone, beside a smiling woman on an orange background"),
+    "applied-ev-case-study": ("aev-web-home.webp", "", "The Applied EV website home page showing an autonomous vehicle on a work site"),
+    "athena-case-study": ("athena-ooh-02.webp", "", "Athena home loans poster on a city street at night"),
+    "cover-genius-case-study": ("cover-genius-nyse.webp", "The New York Stock Exchange congratulates Cover Genius on raising US$100m backed by Vista Credit Partners.",
+                                "Cover Genius on the New York Stock Exchange screens"),
+    "codafication": ("crunchworklaunch-104-1536x1025.webp", "The Codafication team at the Crunchwork launch.", "The Codafication team at the Crunchwork launch", "50% 30%"),
+    "hudson-case-study": ("hudson-signage-05.webp", "", "Hudson building signage with the new identity in English and Chinese"),
+    "alpha-indigo-case-study": ("ai-brand-02.webp", "", "Alpha Indigo brand book spread: As explorers we love freedom"),
+    "otivo-case-study": ("phone-07.webp", "", "Two phones showing the Otivo app on a blue background"),
+    "task-case-study": ("task-signage-01.webp", "", "The After School Klub van wrapped in the green TASK identity"),
+    "strip-tees-case-study": ("matildas-pop-18.webp", "", "A man wearing a Strip Tees Matildas T-shirt", "50% 8%"),
 }
 
 STATS = {
@@ -387,14 +416,23 @@ def case_body(i):
         alt = strip_tags(cap)[:140] or t or client
         tag = img_tag(it["assetUrl"], alt)
         if not tag: continue
+        if slug in CASE_HERO and f'/{CASE_HERO[slug][0]}"' in tag: continue   # already shown as the hero
         fc = (f'<figcaption>{f"<span class=fig-title>{html.escape(t.capitalize() if t.isupper() else t)}</span>" if t else ""}{cap}</figcaption>' if (t or cap) else "")
         figs.append(f"<figure>{tag}{fc}</figure>")
     # next project (cycles through listed work; unlisted pages point to the first listed)
     order = [c for c in CASES if c[7]]
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
     light = colour in DARK
+    hero_html = ""
+    if slug in CASE_HERO:
+        h_img, h_cap, h_alt, *h_pos = CASE_HERO[slug]
+        h_tag = img_tag(h_img, h_alt, eager=True)
+        assert h_tag, f"Missing hero image for {slug}"
+        h_tag = h_tag.replace("<img ", '<img fetchpriority="high" ' + (f'style="object-position:{h_pos[0]}" ' if h_pos else ''), 1)
+        hero_html = (f'\n<section class="case-hero"><div class="wrap"><figure>{h_tag}'
+                     f'{f"<figcaption>{h_cap}</figcaption>" if h_cap else ""}</figure></div></section>')
     return f"""
-{page_head(service, client, colour, intro, light)}{f'\n<section class="case-hero"><div class="wrap"><figure>{img_tag(CASE_HERO[slug][0], CASE_HERO[slug][1], eager=True)}<figcaption>{CASE_HERO[slug][1]}</figcaption></figure></div></section>' if slug in CASE_HERO else ''}
+{page_head(service, client, colour, intro, light)}{hero_html}
 {stats_strip(slug)}
 <section class="section">
   <div class="wrap case-layout">
@@ -405,7 +443,7 @@ def case_body(i):
 <section class="gallery{' grid' if gallery == 'strip-tees' else ''}">
   <div class="wrap">{''.join(figs)}</div>
 </section>
-<a class="next-project" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
+<a class="next-project{' on-dark' if nxt[5] in DARK else ''}" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
   <span class="wrap"><span class="eyebrow">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span></span>
 </a>"""
 
@@ -413,9 +451,9 @@ def case_body(i):
 for i, c in enumerate(CASES):
     slug, gal = c[0], c[1]
     intro_text = strip_tags(clean(next(b["v"] for b in blocks(slug) if b["t"] == "html")))
-    first_img = img_name(SRC["galleries"][gal][0]["assetUrl"]) or "athena-t-shirt-02-mhfap.webp"
+    og_img = CASE_HERO[slug][0] if slug in CASE_HERO else img_name(SRC["galleries"][gal][0]["assetUrl"])
     page(slug, f"{c[2]} {c[3].lower()}", case_body(i), active="Work", tone="light" if c[5] in DARK else "dark",
-         description=intro_text[:155], og_image=first_img)
+         description=intro_text[:155], og={"img": og_img, "eyebrow": c[3], "title": c[2]})
 
 missing = [(a, b[:50]) for a, b, _ in CORRECTIONS if (a, b) not in FIXED]
 assert not missing, f"Corrections not applied: {missing}"
@@ -429,8 +467,8 @@ work = f"""
   <div class="wrap"><div class="card-grid">{''.join(card(c) for c in LISTED)}</div></div>
 </section>"""
 page("work", "Work", work, active="Work", tone="light",
-     description="Recent brand launches and refreshes by M | Academy: Athena, Cover Genius, Codafication, Hudson, Alpha Indigo and Otivo.",
-     og_image="cover-genius-brand-07-e3myp.webp")
+     description="Brand launches and refreshes by M | Academy for dcx, Applied EV, Athena, Cover Genius, Codafication, Hudson, Alpha Indigo, Otivo and TASK.",
+     og={"img": "cover-genius-brand-07-e3myp.webp", "eyebrow": "Work", "title": "Brands we’ve built, <em>and brands we’ve brought back.</em>"})
 
 # ======================= SIMPLE PAGES =======================
 def simple(slug):
@@ -509,7 +547,8 @@ page("about", "About", f"""
     <div class="people-grid">{people_html}</div>
   </div>
 </section>""",
-     active="We", description="About M | Academy, the Sydney brand consultancy, and the people behind it: Rob Morrison and Lisa Romano.")
+     active="We", description="About M | Academy, the Sydney brand consultancy, and the people behind it: Rob Morrison and Lisa Romano.",
+     og={"img": "hudson-signage-05.webp", "eyebrow": "About", "title": "Two people. <em>Decades of brand building.</em>"})
 redirect("people", "about/")
 for p in PEOPLE: redirect(p[6], "about/")
 
@@ -528,7 +567,8 @@ page("why-us", "Why choose us", f"""
     <div class="testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div>
   </div>
 </section>""",
-     active="Why", description="Why a boutique brand consultancy delivers big results, and what clients including Hudson, Athena and Cover Genius say about M | Academy.")
+     active="Why", description="Why a boutique brand consultancy delivers big results, and what clients including Hudson, Athena and Cover Genius say about M | Academy.",
+     og={"img": "athena-ooh-02.webp", "eyebrow": "Why M | Academy", "title": "Why going small can provide <em>big results.</em>"})
 redirect("testimonials", "why-us/#testimonials")
 
 FORM_ACTION = f"https://formsubmit.co/{FORM_ALIAS or CONTACT_EMAIL}"
@@ -550,18 +590,39 @@ contact_form = f"""
   </fieldset>
   <div class="field"><label for="f-msg">Tell us about your brand</label><textarea id="f-msg" name="message" rows="6" required placeholder="What you do, what you need, and any timing we should know about."></textarea></div>
   <button class="btn" type="submit">Send message {ARROW}</button>
-  <p class="form-note">We’ll reply within a couple of business days. Your details are only used to respond to your enquiry.</p>
+  <p class="form-note">We’ll reply within a couple of business days. We only use your details to respond to your enquiry. <a href="{{R}}privacy/">Privacy policy</a></p>
 </form>"""
 page("contact-us", "Contact", f"""
 {page_head("Contact", "Let’s talk <em>about your brand</em>", SOFT, "Whether you’re launching something new or breathing life into something old, we’d love to hear about it.")}
 <section class="section"><div class="wrap narrow">{contact_form}</div></section>""", active="Contact",
-     description="Tell M | Academy about your brand. A Sydney brand consultancy creating new brands and resuscitating old ones.")
+     description="Tell M | Academy about your brand. A Sydney brand consultancy creating new brands and resuscitating old ones.",
+     og={"img": "phone-07.webp", "eyebrow": "Start a project", "title": "Let’s talk <em>about your brand.</em>"})
 
 page("contact-us/thanks", "Thanks", f"""
 {page_head("Message sent", "Thanks — we’ve got your message", SOFT, "We’ll be in touch within a couple of business days. In the meantime, have a look through some recent work.")}
 <section class="section"><div class="wrap narrow"><a class="btn" href="{{R}}work/">See our work {ARROW}</a> <a class="btn btn-ghost" href="{{R}}">Back to home</a></div></section>""",
      description="Thanks for getting in touch with M | Academy.")
 PAGES_BUILT.remove("contact-us/thanks")
+
+# ======================= Privacy =======================
+page("privacy", "Privacy policy", f"""
+{page_head("Privacy", "Privacy <em>policy</em>", SOFT, "How M | Academy handles the information you share with us.")}
+<section class="section"><div class="wrap narrow prose">
+<p><strong>Last updated:</strong> 13 December 2026</p>
+<h2>Who we are</h2>
+<p>This website is run by M | Academy Pty Ltd (ACN 667 847 967), a brand consultancy based in Sydney, Australia. We respect your privacy and handle personal information in line with the Australian Privacy Principles.</p>
+<h2>What we collect</h2>
+<p>When you send us an enquiry, we collect your name, email address, company (if you give it), the kind of project you’re interested in and your message. We don’t collect anything else about you through this website, and we don’t use advertising or tracking cookies.</p>
+{"<p>We use Cloudflare Web Analytics to count visits and see which pages are popular. It doesn’t use cookies, doesn’t track you across other sites and doesn’t identify you personally.</p>" if CF_BEACON_TOKEN else ""}
+<h2>How we use it</h2>
+<p>We only use your details to reply to your enquiry and talk with you about your project. We won’t sell, rent or trade your information, and we won’t add you to a mailing list without asking.</p>
+<h2>Who handles it</h2>
+<p>Our contact form is processed by FormSubmit (formsubmit.co), which delivers your message to our inbox by email. The website is hosted on GitHub Pages. Like most online services, these providers may store data outside Australia and keep standard technical logs, such as IP addresses, for security.</p>
+<h2>How long we keep it</h2>
+<p>We keep enquiries only for as long as we need them to respond and to manage any work that follows.</p>
+<h2>Your choices</h2>
+<p>You can ask to see, correct or delete the personal information we hold about you by sending a request through our <a href="{{R}}contact-us/">contact form</a>. If you’re not happy with how we’ve handled your information, you can also contact the <a href="https://www.oaic.gov.au/" rel="noopener">Office of the Australian Information Commissioner</a>.</p>
+</div></section>""", description="How M | Academy collects, uses and protects the information you share through this website.")
 
 # ======================= 404, sitemap, misc =======================
 page("404-tmp", "Page not found", f"""
