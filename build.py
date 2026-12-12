@@ -306,7 +306,7 @@ home = f"""
   </div>
 </section>"""
 page("", "", home, active=None, tone="light",
-     og={"img": "athena-t-shirt-02-mhfap.webp", "eyebrow": "Words. Pictures. Brands.", "title": "Creating new brands — <em>and resuscitating old ones.</em>"})
+     og={"img": "athena-hero-01.webp", "eyebrow": "Words. Pictures. Brands.", "title": "Creating new brands — <em>and resuscitating old ones.</em>"})
 
 
 
