@@ -162,6 +162,9 @@ def page_head(eyebrow, title, colour, lead="", light=False):
 
 # ======================= CASE STUDY DATA =======================
 CASES = [
+    ("dcx-case-study", "dcx", "dcx", "Brand launch",
+     "A new brand for an Australian cryptocurrency exchange built to feel as trusted as a big bank. Launching soon.",
+     "#ffdb00", "dcx-banner.webp", True),
     # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
      "A new identity and visual language for Australia’s newest home loan lender.",
@@ -212,14 +215,19 @@ CLIENT_FILES = ["aev", "alpha-indigo", "aldi", "arena", "athena", "codafication"
                 "orange-line", "otivo", "rental-cover", "simon-says", "sokkah-aid", "strip-tees", "sydney-fc",
                 "talking2morrow", "task", "telstra", "tomorrows", "unsw", "urban-grow", "xcover"]
 def logo_li(i):
+    """Equal visual weight: every logo gets roughly the same area, so wide wordmarks
+    become shorter and square marks taller (width = 1em x aspect^0.55)."""
     from PIL import Image
-    svg = os.path.join(ROOT, f"images/clients/{CLIENT_FILES[i]}.svg")
-    if os.path.exists(svg):   # vector logos supplied directly (e.g. Otivo icon)
+    f = CLIENT_FILES[i]
+    svg = os.path.join(ROOT, f"images/clients/{f}.svg")
+    if os.path.exists(svg):
         vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', open(svg).read())
-        w, h = round(float(vb.group(1))), round(float(vb.group(2)))
-        return f'<li><img src="{{R}}images/clients/{CLIENT_FILES[i]}.svg" alt="{CLIENT_NAMES[i]}" width="{w}" height="{h}" loading="lazy"></li>'
-    w, h = Image.open(os.path.join(ROOT, f"images/clients/{CLIENT_FILES[i]}.png")).size
-    return f'<li><img src="{{R}}images/clients/{CLIENT_FILES[i]}.png" alt="{CLIENT_NAMES[i]}" width="{w}" height="{h}" loading="lazy"></li>'
+        w, h = float(vb.group(1)), float(vb.group(2)); src = f"{f}.svg"
+    else:
+        w, h = Image.open(os.path.join(ROOT, f"images/clients/{f}.png")).size; src = f"{f}.png"
+    em = round((w / h) ** 0.55, 3)
+    return (f'<li><img src="{{R}}images/clients/{src}" alt="{CLIENT_NAMES[i]}" width="{round(w)}" height="{round(h)}" '
+            f'style="--w:{em}em" loading="lazy"></li>')
 logos = "".join(logo_li(i) for i in range(len(CLIENT_FILES)))
 SPECIALTIES = ["Brand strategy", "Brand identity + logo design", "Tone of voice", "Copywriting", "Advertising",
                "Digital", "Design", "Magazine + book design", "Retail design", "Interiors", "Merchandise"]
