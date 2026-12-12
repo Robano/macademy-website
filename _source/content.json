@@ -2268,6 +2268,14 @@
      "v": "<h1>A new brand for dcx, an Australian cryptocurrency exchange built to feel as trusted as a big bank. Launching soon.</h1>\n<h3>The challenge</h3>\n<p>Cryptocurrencies have been around for more than a decade, but a lack of clarity about how they work, poorly executed exchange sites and fears of fraud have put many Australians off.</p>\n<p>dcx set out to capture this untapped market with a more reputable platform — one that feels secure, professional, stable and trusted, like a big bank. They needed a creative partner to define the new brand, the website and the marketing collateral to launch it.</p>\n<h3>Our approach</h3>\n<p>We started with why. We distilled the brand into a single purpose — <strong>liberating investments for everyone</strong> — and a brand promise to match: <strong>Crypto you can count on</strong>.</p>\n<p>From there we built the strategic foundations: four brand principles (professional, simple, accessible and helpful) to guide every decision, unique selling points to keep the story consistent, and a personality drawn from the Sage and Innocent archetypes.</p>\n<p>The tone of voice is friendly, genuine and experienced — a mentor rather than a faceless corporation. It comes with writing rules, a glossary of everyday words, a naming structure for sub-brands and social channels, and rewritten homepage and help copy that explains crypto in plain English.</p>\n<h3>The identity</h3>\n<p>In a category full of dark, hyper-masculine brands, dcx is a breath of fresh air. Soft, beachy colours — Sun, Sunset, Sky and Sea — feel bright, clean and optimistic, while the stylised wings in the logo represent the brand’s freedom-loving purpose.</p>\n<p>The shapes and colours of the logo form a flexible visual language, supported by Plus Jakarta Sans, warm and natural photography, a custom icon set, and templates for web, social, print and stationery.</p>\n<h3>The result</h3>\n<p>A complete brand book covering strategy, tone of voice, identity and visual language, ready for launch. dcx is launching soon.</p>"
     }
    ]
+  },
+  "applied-ev-case-study": {
+   "blocks": [
+    {
+     "t": "html",
+     "v": "<h1>Brand strategy, naming and a new website for Applied EV, the Melbourne company building the software that powers autonomous vehicles.</h1>\n<h3>The challenge</h3>\n<p>Based in Melbourne, Applied EV had spent six years reimagining commercial transport — developing the software and control systems that let vehicles run on code, and building beautifully engineered prototypes to prove it. The world was starting to take notice: the team had grown to more than 60 people and was preparing to raise further capital.</p>\n<p>To get ready, they wanted to sharpen their brand, starting with whether a new name would better capture who they are and what they do. It needed to feel young and fresh, yet credible and professional — Silicon Valley cool with New York style and a Melbourne heart. They also needed clearer messaging, a new website and a system for naming their software and vehicles into the future.</p>\n<h3>Our approach</h3>\n<p>We started with research: one-on-one interviews with the leadership team, a review of competitors here and overseas, and a deep dive into the company’s own documents. A brand personality workshop then helped the team agree on who Applied EV is — and who it isn’t.</p>\n<p>From there we wrote five brand principles to guide every decision. Is it professional? Is it simple? Is it fit for the future? Is it universal? Is it elegant?</p>\n<h3>Naming</h3>\n<p>We explored descriptive, associative and invented names over several rounds, testing each shortlisted name on vehicle livery, apps, merchandise and stationery so the team could see how it would really live in the world.</p>\n<p>In the end, the team chose to build on the recognition they’d already earned as Applied EV — with the strategy work becoming the foundation for everything that followed.</p>\n<h3>The website</h3>\n<p>We then designed and wrote a new website to tell Applied EV’s story clearly to customers, partners and investors, explaining complex technology in plain language.</p>"
+    }
+   ]
   }
  },
  "galleries": {
@@ -3467,6 +3475,68 @@
    {
     "assetUrl": "dcx-digital.webp",
     "title": "Digital components",
+    "body": ""
+   }
+  ],
+  "applied-ev": [
+   {
+    "assetUrl": "aev-brand-deck.webp",
+    "title": "Brand strategy",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-principles.webp",
+    "title": "Brand principles",
+    "body": "<p>Five questions to ask before doing anything on behalf of the brand.</p>"
+   },
+   {
+    "assetUrl": "aev-naming.webp",
+    "title": "Naming",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-concept-ares.webp",
+    "title": "Name concepts in context",
+    "body": "<p>Each shortlisted name was tested on vehicle livery.</p>"
+   },
+   {
+    "assetUrl": "aev-concept-aeva.webp",
+    "title": "Name concepts in context",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-name-family.webp",
+    "title": "Name families",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-finalists.webp",
+    "title": "Shortlist",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-seira.webp",
+    "title": "Name concept",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-web-home.webp",
+    "title": "Website",
+    "body": "<p>The Applied EV website as it appears today.</p>"
+   },
+   {
+    "assetUrl": "aev-web-workforce.webp",
+    "title": "Website",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-web-fleets.webp",
+    "title": "Website",
+    "body": ""
+   },
+   {
+    "assetUrl": "aev-web-solar.webp",
+    "title": "Website",
     "body": ""
    }
   ]
