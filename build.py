@@ -499,7 +499,7 @@ page("about", "About", f"""
     <div class="intro-body">
       <p>M | Academy was founded in Sydney in 2015 by creative director Rob Morrison. Today Rob and digital strategist Lisa Romano work directly with every client, from the first workshop to the final rollout.</p>
       <p>Between them, they bring experience across advertising, television, publishing, retail and digital products, at places like RBI, Foxtel, 3 mobile, Vodafone, Cummins&amp;Partners, News Corp Australia and the ABC.</p>
-      <p>We’ve launched new brands for companies like Athena, dcx and Alpha Indigo, and brought established brands like Hudson and Cover Genius back to life.</p>
+      <p>We’ve launched new brands for companies like Athena, dcx and Alpha Indigo, refreshed established brands like Hudson, and revitalised the Cover Genius brand to take the business into its next stage of global dominance.</p>
     </div>
   </div>
 </section>
