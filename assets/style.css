@@ -1,3 +1,8 @@
+/* Self-hosted variable fonts (Fraunces: wght + opsz; Plus Jakarta Sans: wght). Latin subset. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-italic.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("fonts/jakarta.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("fonts/jakarta-italic.woff2") format("woff2"); }
 /* M | Academy — Words. Pictures. Brands.
    Design tokens → base → layout → components → pages. */
 
@@ -465,3 +470,8 @@ strong { font-weight: 600; }
 .case-hero figure { margin: 0; }
 .case-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .case-hero figcaption { margin-top: .9rem; font-size: var(--text-xs); color: var(--color-ink-muted); }
+
+/* ---------- Accessibility pass (Dec 2026) ---------- */
+/* Labels on coloured bands use full-strength ink so they pass WCAG AA contrast on every client colour */
+.page-head .eyebrow, .next-project .eyebrow { opacity: 1; }
+.next-project.on-dark { color: #fff; }
