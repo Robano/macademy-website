@@ -165,6 +165,9 @@ CASES = [
     ("dcx-case-study", "dcx", "dcx", "Brand launch",
      "A new brand for an Australian cryptocurrency exchange built to feel as trusted as a big bank. Launching soon.",
      "#ffdb00", "dcx-banner.webp", True),
+    ("applied-ev-case-study", "applied-ev", "Applied EV", "Strategy, naming and web",
+     "Brand strategy, naming and a new website for the Melbourne company building the software behind autonomous vehicles.",
+     "#111111", "aev-web-home.webp", True),
     # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
      "A new identity and visual language for Australia’s newest home loan lender.",
@@ -191,7 +194,7 @@ CASES = [
      "A name, identity and an entire suite of products for the football fashion label.",
      "#ff0100", "1568179429132-0U6I2MPUHOB7709MUDJM/Bresciano_Still_Standing_09.jpg", False),
 ]
-DARK = {"#ff0100", "#0064ff"}
+DARK = {"#ff0100", "#0064ff", "#111111"}
 LISTED = [c for c in CASES if c[7]]
 
 
@@ -301,6 +304,13 @@ CORRECTIONS = [
 
 # Impact stats shown under each case-study header. (value, label); sources listed beneath.
 STATS = {
+    "applied-ev-case-study": ([("$21m", "funding round in 2022, with Suzuki taking a strategic stake"),
+                               ("$30.7m", "equity investment from the National Reconstruction Fund"),
+                               ("A$40m", "raised in 2026 to scale autonomous vehicles"),
+                               ("113", "people — up from around 60 when we started")],
+                              [("The Driven", "https://thedriven.io/2022/09/13/suzuki-takes-major-stake-in-australian-autonomous-ev-tech-start-up/amp/"),
+                               ("National Reconstruction Fund", "https://www.nrf.gov.au/news-and-media-releases/national-reconstruction-funds-first-transport-investment-supports-energy-transition-307-million-equity-stake-applied-electric-vehicles"),
+                               ("CleanTechnica", "https://cleantechnica.com/2026/03/13/applied-ev-presses-ahead-with-autonomous-electric-vehicles-in-australia/")]),
     "athena-case-study": ([("$345m", "in loan applications within a week of launch"), ("$90m", "Series D in 2021 — a record for a locally led round"),
                            ("$6.8bn+", "in home loans settled by late 2025"), ("~20%", "stake acquired by REA Group in 2024")],
                           [("CMO", "https://www.cmo.com.au/article/print/658406/athena-we-re-into-mortgage-bondage/"),
