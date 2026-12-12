@@ -72,21 +72,26 @@ MARK = """<svg class="logo" viewBox="0 0 283.5 213" role="img" aria-label="M | A
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64.5 283.5 283.5"><g fill="#231f20"><polygon points="187.7,154.6 187.7,51.5 143.6,0 143.6,103.1"/><polygon points="95.7,154.6 95.7,51.5 139.9,0 139.9,103.1"/><polygon points="92,154.6 92,51.5 47.9,0 47.9,103.1"/><polygon points="0,154.6 0,51.5 44.2,0 44.2,103.1"/></g><g fill="#b3b3b3"><polygon points="283.5,154.6 283.5,51.5 239.3,0 239.3,103.1"/><polygon points="191.4,154.6 191.4,51.5 235.6,0 235.6,103.1"/></g></svg>"""
 
 NAV = [("Why", "why-us/"), ("We", "people/"), ("Work", "work/")]
-FOOTER_LINKS = [("Work", "work/"), ("Why us", "why-us/"), ("People", "people/"), ("Testimonials", "testimonials/"), ("Contact", "contact-us/")]
+FOOTER_COLS = [
+    ("Studio", [("Work", "work/"), ("Why choose us", "why-us/"), ("Testimonials", "testimonials/")]),
+    ("People", [("Rob Morrison", "people/#rob"), ("Lisa Romano", "people/#lisa")]),
+    ("Contact", [("Start a project", "contact-us/")]),
+]
 PAGES_BUILT = []
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-ARROW_NE = '<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 
 
-def page(slug, title, body, *, active=None, tone="dark", description="", og_image="athena-brand-05a.webp"):
-    """tone = colour of header text before scrolling ('light' only over dark bands)."""
+def page(slug, title, body, *, active=None, tone="dark", description="", og_image="athena-t-shirt-02-mhfap.webp"):
+    """tone = colour of header text before scrolling: 'light' over photos/dark bands, 'dark' over light bands."""
     depth = slug.count("/") + (1 if slug else 0)
     r = "../" * depth
     def href(p): return (r + p) or "./"
     nav = "".join(f'<a href="{href(p)}"{" aria-current=page" if active == k else ""}>{k}</a>' for k, p in NAV)
-    links = "".join(f'<li><a href="{href(p)}">{t}</a></li>' for t, p in FOOTER_LINKS)
-    full_title = f"{title} — M | Academy" if title else "M | Academy — Brand consultancy, Sydney"
-    desc = description or "Sydney brand consultancy creating new brands and bringing old ones back to life."
+    cols = "".join(f'<div><h2>{h}</h2><ul>' + "".join(f'<li><a href="{href(p)}">{t}</a></li>' for t, p in links) + "</ul></div>"
+                   for h, links in FOOTER_COLS)
+    full_title = f"{title} — M | Academy" if title else "M | Academy — Words. Pictures. Brands."
+    desc = description or "Sydney brand consultancy creating new brands and resuscitating old ones."
+    mail = f'<a class="btn btn-light" href="{href('contact-us/')}">Start a project {ARROW}</a>'
     doc = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -94,7 +99,7 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://{DOMAIN}/{slug + '/' if slug else ''}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{html.escape(full_title, quote=True)}">
@@ -105,7 +110,6 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,19 +122,20 @@ def page(slug, title, body, *, active=None, tone="dark", description="", og_imag
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-kicker">Got a brand to build, or one to bring back to life?</p>
-    <a class="footer-cta" href="{href('contact-us/')}">Let’s talk {ARROW}</a>
-    <div class="footer-row">
+    <div class="footer-cta">
+      <p class="eyebrow">Start a project</p>
+      <p class="footer-title">Got a brand to build — <em>or one to bring back to life?</em></p>
+      {mail}
+    </div>
+    <div class="footer-grid">
       <a class="footer-brand" href="{href('')}" aria-label="M | Academy home">{MARK}</a>
-      <ul class="footer-links">{links}</ul>
+      {cols}
     </div>
     <p class="legal">© M | Academy Pty Ltd · ACN 667 847 967 · Sydney, Australia</p>
   </div>
 </footer>
 <script>
-(function(){{var h=document.querySelector('.site-header');function s(){{h.classList.toggle('scrolled',window.scrollY>24)}}s();window.addEventListener('scroll',s,{{passive:true}});
-var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){{els.forEach(function(e){{e.classList.add('in')}});return}}
-var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -8% 0px'}});els.forEach(function(e){{io.observe(e)}});}})();
+(function(){{var h=document.querySelector('.site-header');function s(){{h.classList.toggle('scrolled',window.scrollY>24)}}s();window.addEventListener('scroll',s,{{passive:true}});}})();
 </script>
 </body>
 </html>
@@ -141,75 +146,53 @@ var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
     PAGES_BUILT.append(slug)
 
 
-def redirect(slug, to):
-    """Old address kept alive: sends visitors (and search engines, via canonical) to the new page."""
-    d = os.path.join(ROOT, slug); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w").write(
-        f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><title>Moved — M | Academy</title>'
-        f'<link rel="canonical" href="https://{DOMAIN}/{to}"><meta name="robots" content="noindex">'
-        f'<meta http-equiv="refresh" content="0; url=/{to}"></head><body><p><a href="/{to}">This page has moved.</a></p></body></html>\n')
-
-
 def blocks(slug): return SRC["pages"][slug]["blocks"]
 
 
-def page_head(label, title, colour=None, lead="", light=False):
-    """Plain white page title used by text pages (colour/light kept for call compatibility)."""
-    return (f'<section class="page-title"><div class="wrap"><p class="label">{label}</p><h1 class="mega">{title}</h1>'
-            f'{f"<p class=lede>{lead}</p>" if lead else ""}</div></section>')
+def page_head(eyebrow, title, colour, lead="", light=False):
+    return (f'<section class="page-head{" on-dark" if light else ""}" style="--c:{colour}"><div class="wrap">'
+            f'<p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{f"<p class=page-lead>{lead}</p>" if lead else ""}</div></section>')
 
 
 # ======================= CASE STUDY DATA =======================
 CASES = [
-    # slug, gallery, client, service, summary, colour, feature image, listed on /work
+    # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
      "A new identity and visual language for Australia’s newest home loan lender.",
-     "#f84ba0", "athena-brand-05a.webp", True),
+     "#f84ba0", "1567417372124-XJRJKMYOY2ELBQ35E9V2/Athena_OOH_Bus_Wrap.png", True),
     ("cover-genius-case-study", "cover-genius", "Cover Genius", "Brand refresh",
-     "A new brand strategy and a revamped global identity for the international insurtech.",
-     "#ffe500", "cover-genius-tee-02.webp", True),
+     "A new brand strategy and a revamped global identity for the international insurance powerhouse.",
+     "#ffff00", "1567562749840-N5IRO37T3IZ0WSCYJ58E/Cover_Genius_Brochure_06.png", True),
     ("codafication", "codafication-gallery", "Codafication", "Brand strategy",
-     "Strategy, identity, tone of voice and go-to-market for Codafication’s new product, Crunchwork.",
-     "#ffe500", "cw-brand-15.webp", True),
+     "Brand strategy, identity, tone of voice and go-to-market for Codafication’s new product, Crunchwork.",
+     "#ffff00", "1618977655958-B0UIWYLC7SRBLH4VX2JY/CrunchworkLaunch-104-1536x1025.jpg", True),
     ("hudson-case-study", "hudson-rebrand", "Hudson", "Brand refresh",
      "An overhaul of Hudson’s entire global brand, bringing it firmly into the 21st century.",
-     "#01b0b0", "hudson-signage-04.webp", True),
+     "#01b0b0", "1567420285858-SDUAFHTY9X25OMYZEY7K/Hudson_Logo_02.png", True),
     ("alpha-indigo-case-study", "alpha-indigo", "Alpha Indigo", "Brand launch",
-     "A new brand structure and a distinctive identity for the artificial intelligence agency.",
-     "#00c8f8", "ai-brand-05-7m0lt.webp", True),
+     "A new brand structure and a unique identity for the artificial intelligence agency.",
+     "#00c8f8", "1567717485749-7M0LTFQ1T1DDIUWILAL8/AI_brand_05.png", True),
     ("otivo-case-study", "otivo", "Otivo", "Rebrand",
-     "A new strategy, name, tone of voice and visual language for Australia’s fastest-growing financial advice firm.",
-     "#0064ff", "ot-packaging.webp", True),
+     "A new brand strategy, name, tone of voice and visual language for Australia’s fastest-growing financial advice firm.",
+     "#0064ff", "1f069409-5e85-48d6-8d03-cb01e15869cc/Phone_01.jpg", True),
     ("task-case-study", "task", "TASK", "Brand and website",
      "A new brand, tone of voice and website for The After School Klub.",
-     "#02db00", "task-signage-01.webp", False),
+     "#02db00", "1568076099798-9ZRNEA9977GQNFGTR4FA/TASK_web_01.png", False),
     ("strip-tees-case-study", "strip-tees", "Strip Tees", "Brand launch",
      "A name, identity and an entire suite of products for the football fashion label.",
-     "#ff0100", "sokkah-07.webp", False),
+     "#ff0100", "1568179429132-0U6I2MPUHOB7709MUDJM/Bresciano_Still_Standing_09.jpg", False),
 ]
+DARK = {"#ff0100", "#0064ff"}
 LISTED = [c for c in CASES if c[7]]
 
 
-def tile(c, size, eager=False):
-    """Work tile: big image first, then client + service. size = 'full' or 'half'."""
+def card(c, size=""):
     slug, gal, client, service, text, colour, img, _ = c
-    return (f'<a class="tile tile-{size} reveal" href="{{R}}{slug}/" style="--c:{colour}">'
-            f'<span class="tile-media">{img_tag(img, f"{client} — {service.lower()} by M | Academy", eager=eager)}</span>'
-            f'<span class="tile-cap"><span class="tile-title">{client}</span>'
-            f'<span class="tile-meta"><span class="tile-service">{service}</span><span class="tile-text">{text}</span></span>'
-            f'<span class="tile-go">{ARROW_NE}</span></span></a>')
-
-
-def showcase(cases, eager_first=True):
-    """Rhythm: full, half + half, full, half + half …"""
-    out, i, row = [], 0, 0
-    while i < len(cases):
-        if row % 2 == 0 or i == len(cases) - 1:
-            out.append(tile(cases[i], "full", eager=eager_first and i == 0)); i += 1
-        else:
-            out.append(tile(cases[i], "half") + tile(cases[i + 1], "half")); i += 2
-        row += 1
-    return f'<div class="showcase">{"".join(out)}</div>'
+    return (f'<a class="card {size}" href="{{R}}{slug}/" style="--c:{colour}">'
+            f'<span class="card-media">{img_tag(CDN + img, "")}</span>'
+            f'<span class="card-body"><span class="card-meta">{service}</span>'
+            f'<span class="card-title">{client}</span><span class="card-text">{text}</span>'
+            f'<span class="card-link">View case study {ARROW}</span></span></a>')
 
 
 # ======================= HOME =======================
@@ -232,92 +215,52 @@ def logo_li(i):
     w, h = Image.open(os.path.join(ROOT, f"images/clients/{CLIENT_FILES[i]}.png")).size
     return f'<li><img src="{{R}}images/clients/{CLIENT_FILES[i]}.png" alt="{CLIENT_NAMES[i]}" width="{w}" height="{h}" loading="lazy"></li>'
 logos = "".join(logo_li(i) for i in range(len(CLIENT_FILES)))
-
-SERVICES = [
-    ("Brand strategy", "Positioning, purpose, architecture and naming — the thinking everything else rests on."),
-    ("Identity", "Logos, visual languages and brand guidelines that hold up in every format."),
-    ("Tone of voice", "How a brand sounds, plus the copywriting to prove it."),
-    ("Advertising and digital", "Campaigns, websites and digital products that launch the brand into the world."),
-    ("Retail and environments", "Stores, signage, interiors and merchandise."),
-    ("Publishing", "Magazines, books and brochures, from masthead to final page."),
-]
-services = "".join(f'<li class="reveal"><span class="svc-num">{i:02d}</span><span class="svc-name">{n}</span><span class="svc-text">{t}</span></li>'
-                   for i, (n, t) in enumerate(SERVICES, 1))
-
-PEOPLE = [
-    # key, name, role, summary, previously, photo (shown only when every person has one, so billing stays equal)
-    ("rob", "Rob Morrison", "Founder and creative director",
-     "Rob has spent more than 25 years creating brands, campaigns and products — as creative director at RBI, 3 mobile and "
-     "Cummins&amp;Partners, and leading brand governance across Vodafone Australia. He was named Australian Designer of the Year, "
-     "and founded M | Academy in 2015.",
-     ["RBI", "Foxtel", "3 mobile", "Vodafone", "Cummins&amp;Partners"], "headshot-05a.webp", "our-founder"),
-    ("lisa", "Lisa Romano", "Digital strategist",
-     "Lisa is an award-winning digital product strategist who leads all of M | Academy’s digital strategy projects. "
-     "She was Head of Product Strategy and Development at News Corp Australia, helped launch ABC iview, and coaches product teams at General Assembly.",
-     ["News Corp Australia", "ABC", "Foxtel", "Destination NSW", "Circle In"], None, "our-digital-strategist"),
-]
-SHOW_PHOTOS = all(p[5] for p in PEOPLE)
-
-def person_media(p):
-    key, name = p[0], p[1]
-    if SHOW_PHOTOS:
-        return f'<span class="person-media">{img_tag(p[5], name)}</span>'
-    initials = "".join(w[0] for w in name.split()[:2])
-    return f'<span class="person-media monogram" aria-hidden="true"><span>{initials}</span></span>'
-
-people_teaser = "".join(
-    f'<a class="person-teaser reveal" href="{{R}}people/#{p[0]}">{person_media(p)}'
-    f'<span class="pt-name">{p[1]}</span><span class="pt-role">{p[2]}</span></a>' for p in PEOPLE)
+SPECIALTIES = ["Brand strategy", "Brand identity + logo design", "Tone of voice", "Copywriting", "Advertising",
+               "Digital", "Design", "Magazine + book design", "Retail design", "Interiors", "Merchandise"]
 
 home = f"""
-<section class="home-hero">
-  <div class="wrap">
-    <h1 class="mega hero-line">We create new brands <em>and bring old ones back to life.</em></h1>
-    <div class="hero-foot">
-      <p>M | Academy is a brand consultancy in Sydney. We unlock the essence of a brand, then translate it into how a business looks and sounds.</p>
-      <a class="btn" href="{{R}}work/">See the work {ARROW}</a>
+<section class="hero hero-home">
+  <div class="hero-inner wrap">
+    <p class="eyebrow">Words. Pictures. Brands.</p>
+    <h1>Based in Sydney, we specialise in creating new brands — <em>and resuscitating old ones.</em></h1>
+    <div class="hero-actions"><a class="btn btn-light" href="{{R}}work/">See our work {ARROW}</a><a class="btn btn-ghost-light" href="{{R}}contact-us/">Start a project</a></div>
+  </div>
+</section>
+
+<section class="section intro">
+  <div class="wrap split">
+    <div><p class="eyebrow">What we do</p><h2 class="display">We unlock the essence of a brand — then translate it into how a business <em>looks</em> and <em>sounds</em>.</h2></div>
+    <div class="intro-body">
+      <p>We do this by being experts at understanding and creating visual languages, drawing on more than 25 years in advertising, television, retail, merchandise, publishing and new technology.</p>
+      <p>Along the way we’ve won several major awards, including Australian Designer of the Year. But our true measure of success is positively transforming our clients’ brands by getting to the heart of <strong>who</strong> they are, <strong>what</strong> they do, and <strong>why</strong> they do it.</p>
+      <ul class="chips" aria-label="Our specialties">{''.join(f'<li>{s}</li>' for s in SPECIALTIES)}</ul>
     </div>
   </div>
 </section>
 
-<section class="work-section">
-  <div class="wrap">{showcase(LISTED)}
-    <p class="more-work"><a class="text-link" href="{{R}}work/">All projects {ARROW}</a></p>
-  </div>
-</section>
-
-<section class="section services-section">
-  <div class="wrap two-col">
-    <div class="col-head"><p class="label">What we do</p>
-      <h2 class="display">We get to the heart of <em>who</em> a brand is, <em>what</em> it does and <em>why</em> it does it.</h2>
-      <p class="col-note">Drawing on more than 25 years in advertising, television, retail, merchandise, publishing and new technology.</p></div>
-    <ol class="services">{services}</ol>
-  </div>
-</section>
-
-<section class="section quote-section">
+<section class="section section-tight">
   <div class="wrap">
-    <figure class="quote mega-quote reveal"><blockquote>“Rob’s understanding of branding, and his ability to extract our DNA, vision and purpose from multiple stakeholders, was first class.”</blockquote>
-    <figcaption><strong>Luke Targett</strong> Head of Marketing, Cover Genius</figcaption></figure>
-    <a class="text-link" href="{{R}}testimonials/">More from our clients {ARROW}</a>
+    <div class="section-head"><div><p class="eyebrow">Selected work</p><h2 class="display">Recent <em>projects</em></h2></div><a class="text-link" href="{{R}}work/">All work {ARROW}</a></div>
+    <div class="card-grid">{''.join(card(c) for c in LISTED[:4])}</div>
   </div>
 </section>
 
-<section class="section people-section">
-  <div class="wrap two-col">
-    <div class="col-head"><p class="label">People</p><h2 class="display">Small by design. Senior on every project.</h2>
-      <a class="text-link" href="{{R}}people/">Meet the team {ARROW}</a></div>
-    <div class="people-teasers">{people_teaser}</div>
+<section class="section quote-band">
+  <div class="wrap narrow">
+    <figure class="quote big"><blockquote>“Rob’s understanding of branding, and his ability to extract our DNA, vision and purpose from multiple stakeholders, was first class.”</blockquote>
+    <figcaption>Luke Targett, Head of Marketing, Cover Genius</figcaption></figure>
+    <a class="text-link" href="{{R}}testimonials/">Read more testimonials {ARROW}</a>
   </div>
 </section>
 
-<section class="section clients-section">
+<section class="section">
   <div class="wrap">
-    <p class="label">Selected clients</p>
-    <ul class="logo-wall">{logos}</ul>
+    <div class="section-head"><div><p class="eyebrow">Clients</p><h2 class="display">Trusted <em>by</em></h2></div></div>
+    <ul class="logo-grid">{logos}</ul>
   </div>
 </section>"""
-page("", "", home, active=None, tone="dark")
+page("", "", home, active=None, tone="light")
+
 
 
 # ======================= FACT-CHECK CORRECTIONS (Dec 2026) =======================
@@ -372,38 +315,15 @@ FIXED = set()
 def stats_strip(slug):
     if slug not in STATS: return ""
     items, srcs = STATS[slug]
-    cells = "".join(f'<div class="stat reveal"><span class="stat-value">{v}</span><span class="stat-label">{l}</span></div>' for v, l in items)
+    cells = "".join(f'<div class="stat"><span class="stat-value">{v}</span><span class="stat-label">{l}</span></div>' for v, l in items)
     src = (' · '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in srcs))
     src_html = f'<p class="stat-sources">Sources: {src}</p>' if src else ""
-    return f'<section class="impact"><div class="wrap"><p class="label">Impact</p><div class="stats">{cells}</div>{src_html}</div></section>'
-
-
-def gallery_html(gallery, client, skip):
-    """Image-led gallery: wide shots run full width, the rest pair up two by two."""
-    items = []
-    for it in SRC["galleries"][gallery]:
-        name = img_name(it["assetUrl"])
-        if not name or name == skip: continue
-        t = (it.get("title") or "").strip(); cap = clean(it.get("body") or it.get("excerpt") or "")
-        alt = strip_tags(cap)[:140] or t or client
-        w, h = DIMS.get(name, [1, 1])
-        fc = (f'<figcaption>{f"<span class=fig-title>{html.escape(t.capitalize() if t.isupper() else t)}</span>" if t else ""}{cap}</figcaption>' if (t or cap) else "")
-        items.append(["full" if w / h >= 1.45 else "half", f'{img_tag(name, alt)}{fc}'])
-    # an odd half left on its own becomes full width so rows never end with a gap
-    i = 0
-    while i < len(items):
-        if items[i][0] == "half":
-            j = i
-            while j < len(items) and items[j][0] == "half": j += 1
-            if (j - i) % 2: items[j - 1][0] = "full"
-            i = j
-        else: i += 1
-    return "".join(f'<figure class="g-{k} reveal">{v}</figure>' for k, v in items)
+    return f'<section class="impact"><div class="wrap"><p class="eyebrow">Impact</p><div class="stats">{cells}</div>{src_html}</div></section>'
 
 
 # ======================= CASE STUDIES =======================
 def case_body(i):
-    slug, gallery, client, service, text, colour, feature, listed = CASES[i]
+    slug, gallery, client, service, text, colour, img, listed = CASES[i]
     bl = blocks(slug)
     intro, sections, quotes = "", [], []
     for b in bl:
@@ -418,57 +338,64 @@ def case_body(i):
             parts = re.split(r"\n\s*—\s*", q, maxsplit=1)
             quotes.append((parts[0].strip().strip("“”\" "), parts[1].strip().lstrip("​") if len(parts) > 1 else ""))
     body = "\n".join(sections)
+    if intro:
+        for sl, old, new in CORRECTIONS:
+            if sl == slug and old in intro: intro = intro.replace(old, new); FIXED.add((sl, old))
     for sl, old, new in CORRECTIONS:
-        if sl != slug: continue
-        if old in intro: intro = intro.replace(old, new); FIXED.add((sl, old))
-        if old in body: body = body.replace(old, new); FIXED.add((sl, old))
+        if sl == slug and old in body: body = body.replace(old, new); FIXED.add((sl, old))
     body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h2>{re.sub("</?(strong|b|em|i)>", "", m.group(1)).strip().capitalize()}</h2>', body, flags=re.S)
-    # story rows: section label on the left, copy on the right
-    parts = re.split(r"(<h2>.*?</h2>)", body, flags=re.S)
-    rows = [f'<div class="story-row"><div></div><div class="prose">{parts[0]}</div></div>'] if parts[0].strip() else []
-    for k in range(1, len(parts), 2):
-        label = re.sub(r"</?h2>", "", parts[k])
-        rows.append(f'<div class="story-row reveal"><h2 class="story-label">{label}</h2><div class="prose">{parts[k + 1]}</div></div>')
-    qhtml = "".join(f'<figure class="quote mega-quote reveal"><blockquote>“{html.escape(q)}”</blockquote>'
+    qhtml = "".join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote>'
                     f'{f"<figcaption>{html.escape(w)}</figcaption>" if w else ""}</figure>' for q, w in quotes)
+    figs = []
+    for it in SRC["galleries"][gallery]:
+        t = (it.get("title") or "").strip(); cap = clean(it.get("body") or it.get("excerpt") or "")
+        alt = strip_tags(cap)[:140] or t or client
+        tag = img_tag(it["assetUrl"], alt)
+        if not tag: continue
+        fc = (f'<figcaption>{f"<span class=fig-title>{html.escape(t.capitalize() if t.isupper() else t)}</span>" if t else ""}{cap}</figcaption>' if (t or cap) else "")
+        figs.append(f"<figure>{tag}{fc}</figure>")
+    # next project (cycles through listed work; unlisted pages point to the first listed)
     order = [c for c in CASES if c[7]]
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
-    grid = " g-squares" if gallery == "strip-tees" else ""
+    light = colour in DARK
     return f"""
-<section class="case-head">
-  <div class="wrap">
-    <p class="label"><span class="dot" style="--c:{colour}"></span>{service}</p>
-    <h1 class="mega">{client}</h1>
-    <p class="lede">{intro}</p>
+{page_head(service, client, colour, intro, light)}
+{stats_strip(slug)}
+<section class="section">
+  <div class="wrap case-layout">
+    <div class="prose">{body}</div>
+    {f'<aside class="quotes">{qhtml}</aside>' if qhtml else ''}
   </div>
 </section>
-<section class="case-hero" style="--c:{colour}"><div class="wrap"><div class="case-hero-media">{img_tag(feature, f"{client} brand identity by M | Academy", eager=True)}</div></div></section>
-{stats_strip(slug)}
-<section class="section story"><div class="wrap">{''.join(rows)}</div></section>
-{f'<section class="section case-quotes"><div class="wrap">{qhtml}</div></section>' if qhtml else ''}
-<section class="gallery{grid}"><div class="wrap">{gallery_html(gallery, client, feature)}</div></section>
-<a class="next-project" href="{{R}}{nxt[0]}/">
-  <span class="wrap next-inner"><span class="label">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span>
-  <span class="next-media">{img_tag(nxt[6], "")}</span></span>
+<section class="gallery{' grid' if gallery == 'strip-tees' else ''}">
+  <div class="wrap">{''.join(figs)}</div>
+</section>
+<a class="next-project" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
+  <span class="wrap"><span class="eyebrow">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span></span>
 </a>"""
 
 
 for i, c in enumerate(CASES):
-    slug = c[0]
+    slug, gal = c[0], c[1]
     intro_text = strip_tags(clean(next(b["v"] for b in blocks(slug) if b["t"] == "html")))
-    page(slug, f"{c[2]} {c[3].lower()}", case_body(i), active="Work", tone="dark",
-         description=intro_text[:155], og_image=c[6])
+    first_img = img_name(SRC["galleries"][gal][0]["assetUrl"]) or "athena-t-shirt-02-mhfap.webp"
+    page(slug, f"{c[2]} {c[3].lower()}", case_body(i), active="Work", tone="light" if c[5] in DARK else "dark",
+         description=intro_text[:155], og_image=first_img)
 
 missing = [(a, b[:50]) for a, b, _ in CORRECTIONS if (a, b) not in FIXED]
 assert not missing, f"Corrections not applied: {missing}"
 
 # ======================= WORK =======================
 work = f"""
-{page_head("Work", "Brands we’ve built, <em>and brands we’ve brought back.</em>")}
-<section class="work-section"><div class="wrap">{showcase(LISTED)}</div></section>"""
-page("work", "Work", work, active="Work",
+<section class="hero hero-work">
+  <div class="hero-inner wrap"><p class="eyebrow">Work</p><h1>Brands we’ve built, <em>and brands we’ve brought back.</em></h1></div>
+</section>
+<section class="section">
+  <div class="wrap"><div class="card-grid">{''.join(card(c) for c in LISTED)}</div></div>
+</section>"""
+page("work", "Work", work, active="Work", tone="light",
      description="Recent brand launches and refreshes by M | Academy: Athena, Cover Genius, Codafication, Hudson, Alpha Indigo and Otivo.",
-     og_image="cover-genius-tee-02.webp")
+     og_image="cover-genius-brand-07-e3myp.webp")
 
 # ======================= SIMPLE PAGES =======================
 def simple(slug):
@@ -483,27 +410,49 @@ def simple(slug):
     body = re.sub(r"<h2>(.*?)</h2>", r'<p class="lead">\1</p>', body, flags=re.S)
     return title, body
 
-SOFT = None
+SOFT = "#ece9e3"
 t, b = simple("why-us")
 b = re.sub(r"<strong>FOCUS</strong>\s*", "", b)
 items = re.findall(r"<p>(means .*?)</p>", b, re.S)
 rest = re.sub(r"<p>means .*?</p>", "", b, flags=re.S)
-focus = "".join(f'<li class="reveal"><span class="svc-num">{n:02d}</span><span class="svc-name">Focus</span><span class="svc-text">{txt}</span></li>' for n, txt in enumerate(items, 1))
+focus = "".join(f'<li><span class="focus-num">{n:02d}</span><p><strong>Focus</strong> {txt}</p></li>' for n, txt in enumerate(items, 1))
 page("why-us", "Why choose us", f"""
-{page_head("Why us", "Going small <em>can provide big results.</em>")}
-<section class="section"><div class="wrap two-col">
-  <div class="col-head"><div class="prose">{rest}</div></div>
-  <ol class="services">{focus}</ol>
-</div></section>""", active="Why", description="Why a boutique brand consultancy delivers big results: focus.")
+{page_head("Why choose us", "Why going small <em>can provide big results</em>", SOFT)}
+<section class="section"><div class="wrap narrow prose">{rest}</div>
+<div class="wrap"><ol class="focus-list">{focus}</ol></div></section>""",
+     active="Why", description="Why a boutique brand consultancy delivers big results: focus.")
 
-# ----- People: Rob and Lisa, equal billing -----
+PEOPLE = [
+    # key, name, role, summary, previously, photo, old page slug
+    ("rob", "Rob Morrison", "Founder and creative director",
+     "Rob has spent more than 25 years creating brands, campaigns and products — as creative director at RBI, 3 mobile and "
+     "Cummins&amp;Partners, and leading brand governance across Vodafone Australia. He was named Australian Designer of the Year, "
+     "and founded M | Academy in 2015.",
+     ["RBI", "Foxtel", "3 mobile", "Vodafone", "Cummins&amp;Partners"], "headshot-05a.webp", "our-founder"),
+    ("lisa", "Lisa Romano", "Digital strategist",
+     "Lisa is an award-winning digital product strategist who leads all of M | Academy’s digital strategy projects. "
+     "She was Head of Product Strategy and Development at News Corp Australia, helped launch ABC iview, and coaches product teams at General Assembly.",
+     ["News Corp Australia", "ABC", "Foxtel", "Destination NSW", "Circle In"], None, "our-digital-strategist"),
+]
+SHOW_PHOTOS = all(p[5] for p in PEOPLE)   # photos appear only when everyone has one, so billing stays equal
+
+def person_media(p):
+    if SHOW_PHOTOS: return f'<span class="person-media">{img_tag(p[5], p[1])}</span>'
+    return f'<span class="person-media monogram" aria-hidden="true"><span>{"".join(w[0] for w in p[1].split()[:2])}</span></span>'
+
+def redirect(slug, to):
+    d = os.path.join(ROOT, slug); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(
+        f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><title>Moved — M | Academy</title>'
+        f'<link rel="canonical" href="https://{DOMAIN}/{to}"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url=/{to}"></head><body><p><a href="/{to}">This page has moved.</a></p></body></html>\n')
+
 person_bios = {}
 for p in PEOPLE:
     _, bio = simple(p[6])
-    if p[0] == "lisa": bio = bio.replace("where she up the digital", "where she set up the digital")
-    person_bios[p[0]] = bio
+    person_bios[p[0]] = bio.replace("where she up the digital", "where she set up the digital")
 people_html = "".join(f"""
-<article class="person reveal" id="{p[0]}">
+<article class="person" id="{p[0]}">
   {person_media(p)}
   <h2 class="person-name">{p[1]}</h2>
   <p class="person-role">{p[2]}</p>
@@ -512,9 +461,9 @@ people_html = "".join(f"""
   <details class="person-bio"><summary>Read {p[1].split()[0]}’s full bio</summary><div class="prose">{person_bios[p[0]]}</div></details>
 </article>""" for p in PEOPLE)
 page("people", "People", f"""
-{page_head("People", "The people <em>behind the brands.</em>", lead="A small, senior team. The people you brief are the people who do the work.")}
-<section class="section people-page"><div class="wrap people-grid">{people_html}</div></section>""",
-     active="We", description="Meet Rob Morrison and Lisa Romano, the people behind M | Academy.", og_image="athena-brand-05a.webp")
+{page_head("Our people", "The people <em>behind the brands</em>", SOFT, "A small, senior team. The people you brief are the people who do the work.")}
+<section class="section"><div class="wrap people-grid">{people_html}</div></section>""",
+     active="We", description="Meet Rob Morrison and Lisa Romano, the people behind M | Academy.")
 for p in PEOPLE: redirect(p[6], "people/")
 
 quotes = []
@@ -523,8 +472,8 @@ for bb in blocks("testimonials"):
         q, _, w = bb["v"].split("#block-")[0].strip().partition("—")
         quotes.append((q.strip().strip("“”\" "), re.sub(r"\s+,", ",", w.strip())))
 page("testimonials", "Testimonials", f"""
-{page_head("Testimonials", "Kind words <em>from our clients.</em>")}
-<section class="section"><div class="wrap testimonial-list">{''.join(f'<figure class="quote reveal"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div></section>""",
+{page_head("Testimonials", "Kind words <em>from our clients</em>", SOFT)}
+<section class="section"><div class="wrap testimonial-grid">{''.join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption>{html.escape(w)}</figcaption></figure>' for q, w in quotes)}</div></section>""",
      description="What clients including Hudson, Athena and Cover Genius say about M | Academy.")
 
 FORM_ACTION = f"https://formsubmit.co/{FORM_ALIAS or CONTACT_EMAIL}"
@@ -549,22 +498,20 @@ contact_form = f"""
   <p class="form-note">We’ll reply within a couple of business days. Your details are only used to respond to your enquiry.</p>
 </form>"""
 page("contact-us", "Contact", f"""
-{page_head("Contact", "Let’s talk <em>about your brand.</em>", SOFT, "Whether you’re launching something new or breathing life into something old, we’d love to hear about it.")}
-<section class="section contact-section"><div class="wrap two-col">
-  <div class="col-head"><p class="col-note">Tell us a little about your brand and what you’re hoping to achieve. Rob or Lisa will get back to you within a couple of business days.</p></div>
-  {contact_form}</div></section>""", active="Contact",
+{page_head("Contact", "Let’s talk <em>about your brand</em>", SOFT, "Whether you’re launching something new or breathing life into something old, we’d love to hear about it.")}
+<section class="section"><div class="wrap narrow">{contact_form}</div></section>""", active="Contact",
      description="Tell M | Academy about your brand. A Sydney brand consultancy creating new brands and resuscitating old ones.")
 
 page("contact-us/thanks", "Thanks", f"""
 {page_head("Message sent", "Thanks — we’ve got your message", SOFT, "We’ll be in touch within a couple of business days. In the meantime, have a look through some recent work.")}
-<section class="section"><div class="wrap"><a class="btn" href="{{R}}work/">See our work {ARROW}</a> <a class="btn btn-ghost" href="{{R}}">Back to home</a></div></section>""",
+<section class="section"><div class="wrap narrow"><a class="btn" href="{{R}}work/">See our work {ARROW}</a> <a class="btn btn-ghost" href="{{R}}">Back to home</a></div></section>""",
      description="Thanks for getting in touch with M | Academy.")
 PAGES_BUILT.remove("contact-us/thanks")
 
 # ======================= 404, sitemap, misc =======================
 page("404-tmp", "Page not found", f"""
 {page_head("404", "This page has wandered off", SOFT, "The link may be old, or the page may have moved.")}
-<section class="section"><div class="wrap"><a class="btn" href="/">Back to home {ARROW}</a> <a class="btn btn-ghost" href="/work/">See our work</a></div></section>""")
+<section class="section"><div class="wrap narrow"><a class="btn" href="/">Back to home {ARROW}</a> <a class="btn btn-ghost" href="/work/">See our work</a></div></section>""")
 PAGES_BUILT.remove("404-tmp")
 os.replace(f"{ROOT}/404-tmp/index.html", f"{ROOT}/404.html"); os.rmdir(f"{ROOT}/404-tmp")
 s = open(f"{ROOT}/404.html").read().replace('href="../', 'href="/').replace('src="../', 'src="/')
