@@ -459,3 +459,9 @@ strong { font-weight: 600; }
 .section-head + .logo-grid { padding-top: 0; }
 .logo-grid { font-size: clamp(30px, 2.7vw, 42px); gap: .8em 1.5em; }
 @media (max-width: 680px) { .logo-grid { font-size: 26px; } }
+
+/* ---------- Case study hero shot ---------- */
+.case-hero { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.case-hero figure { margin: 0; }
+.case-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.case-hero figcaption { margin-top: .9rem; font-size: var(--text-xs); color: var(--color-ink-muted); }
