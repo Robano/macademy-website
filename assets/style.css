@@ -363,3 +363,69 @@ strong { font-weight: 600; }
 .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.72) 100%),
   linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 65%); }
 .hero h1 em { opacity: .72; }
+
+/* ======================= Modernisation (same structure, contemporary details) ======================= */
+:root { --wrap: 1440px; --radius: 0px; --section: clamp(5rem, 3rem + 6vw, 10rem); --dur-slow: 900ms; }
+::selection { background: var(--color-ink); color: #fff; }
+
+/* scroll reveal: only elements below the fold, only with JS, never for reduced motion */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* header: lighter, blurred when scrolled */
+.site-header.scrolled { background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
+  box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+
+/* hero: text anchored bottom-left above a hairline */
+.hero-inner { padding-bottom: clamp(2.5rem, 7vh, 5rem); }
+.hero-actions { margin-top: clamp(1.75rem, 4vw, 3rem); }
+
+/* intro specialties: numbered hairline list replaces pill tags */
+.spec-list { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6);
+  border-top: 1px solid var(--color-ink); }
+.spec-list li { display: flex; gap: 1rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-sm); font-weight: 500; }
+.spec-list span { font-size: var(--text-xs); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; min-width: 1.5rem; }
+
+/* section heads sit on a hairline */
+.section-head { padding-top: var(--space-5); border-top: 1px solid var(--color-line); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+
+/* project cards: sharp images, slow zoom, arrow button */
+.card-grid { gap: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 2.5vw, 2.5rem); }
+.card-media { aspect-ratio: 5 / 4; }
+.card-media img { transition: transform 1.2s var(--ease); }
+.card:hover .card-media img { transform: scale(1.035); }
+.card-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); padding-top: var(--space-5); }
+.card-body > :not(.card-go) { grid-column: 1; }
+.card-go { grid-column: 2; grid-row: 1 / span 3; align-self: start; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1.5px solid var(--color-line);
+  display: grid; place-items: center; transition: background var(--dur) var(--ease), border-color var(--dur), color var(--dur); }
+.card:hover .card-go { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+.card-text { font-size: var(--text-sm); }
+
+/* quotes: left-aligned, hanging quote mark */
+.quote-band { text-align: left; }
+.quote-band .wrap.narrow { max-width: calc(var(--wrap) + var(--gutter) * 2); }
+.quote.big blockquote { max-width: 22ch; }
+.quote figcaption { font-size: var(--text-sm); color: var(--color-ink-muted); }
+.testimonial-grid { gap: 0 clamp(1.5rem, 4vw, 4rem); }
+.testimonial-grid .quote { background: none; padding: clamp(2rem, 4vw, 3rem) 0; border-top: 1px solid var(--color-line); }
+.testimonial-grid .quote:first-child { border-top-color: var(--color-ink); }
+.testimonial-grid .quote:first-child blockquote { font-size: var(--text-2xl); line-height: 1.08; max-width: 24ch; }
+
+/* client logos: open grid, no boxes */
+.logo-grid { border: 0; gap: clamp(1.75rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 4rem); padding-top: var(--space-5); }
+.logo-grid li { border: 0; aspect-ratio: auto; height: clamp(38px, 4vw, 56px); padding: 0; }
+.logo-grid img { opacity: .65; }
+
+/* why us: numbered hairline columns instead of grey boxes */
+.focus-list li { background: none; padding: var(--space-5) 0 0; border-top: 1px solid var(--color-ink); }
+.focus-num { font-size: var(--text-2xl); color: var(--color-ink-muted); }
+
+/* case studies */
+.gallery .wrap { gap: clamp(2rem, 5vw, 4.5rem); }
+.next-project { transition: background var(--dur) var(--ease); }
+
+@media (max-width: 680px) {
+  .spec-list { grid-template-columns: 1fr; }
+  .card-go { width: 2.4rem; height: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
