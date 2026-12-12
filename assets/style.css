@@ -516,3 +516,7 @@ strong { font-weight: 600; }
   .app-wall .wall-col, .app-phone, .app-screen img { animation: none !important; }
   .app-screen img { transform: translateX(100%) !important; } .app-screen img:last-child { transform: none !important; } }
 
+
+.focus-title { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.15; margin: 0 0 var(--space-3); }
+.quote figcaption strong { display: block; font-weight: 600; }
+.quote figcaption span { display: block; opacity: .7; }
