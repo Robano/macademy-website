@@ -520,3 +520,5 @@ strong { font-weight: 600; }
 .focus-title { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.15; margin: 0 0 var(--space-3); }
 .quote figcaption strong { display: block; font-weight: 600; }
 .quote figcaption span { display: block; opacity: .7; }
+
+.card-note { display: block; margin-top: .5em; font-weight: 600; color: var(--color-ink); }
