@@ -184,29 +184,29 @@ def page_head(eyebrow, title, colour, lead="", light=False):
 # ======================= CASE STUDY DATA =======================
 CASES = [
     ("dcx-case-study", "dcx", "dcx", "Brand launch",
-     "A new brand, website and institutional platform for an Australian crypto exchange built to feel as trusted as a big bank. Launching soon.",
+     "A new brand, website and institutional platform for an Australian crypto exchange built around trust. <span class=card-note>Launching soon</span>",
      "#ffdb00", "dcx-magazine-03.webp", True),
-    ("applied-ev-case-study", "applied-ev", "Applied EV", "Strategy, naming and web",
-     "Brand strategy, naming and a new website for the Melbourne company building the software behind autonomous vehicles.",
+    ("applied-ev-case-study", "applied-ev", "Applied EV", "Brand strategy, naming and website",
+     "Brand strategy, naming and a new website for the Australian technology company helping shape the future of autonomous vehicles.",
      "#111111", "aev-brand-deck.webp", True),
     # slug, gallery, client, service, card text, colour, card image, listed on /work
     ("athena-case-study", "athena", "Athena", "Brand launch",
-     "A new identity and visual language for Australia’s newest home loan lender.",
+     "A new brand identity and visual language for an Australian home loan lender challenging the big banks.",
      "#f84ba0", "athena-bus-wrap-04-card.webp", True),
     ("cover-genius-case-study", "cover-genius", "Cover Genius", "Brand refresh",
-     "A new brand strategy and a revamped global identity for the international insurance powerhouse.",
+     "A new brand strategy and refreshed global identity for a leading international insurance technology company.",
      "#ffff00", "cover-genius-nyse.webp", True),
-    ("codafication", "codafication-gallery", "Codafication", "Brand strategy",
-     "Brand strategy, identity, tone of voice and go-to-market for Codafication’s new product, Crunchwork.",
+    ("codafication", "codafication-gallery", "Codafication", "Brand launch",
+     "Brand strategy, identity, tone of voice and launch strategy for Codafication’s new product, Crunchwork.",
      "#ffff00", "cw-brand-15.webp", True),
     ("hudson-case-study", "hudson-rebrand", "Hudson", "Brand refresh",
-     "An overhaul of Hudson’s entire global brand, bringing it firmly into the 21st century.",
+     "A complete refresh of Hudson’s global brand, giving an established recruitment business a new direction.",
      "#01b0b0", "1567420285858-SDUAFHTY9X25OMYZEY7K/Hudson_Logo_02.png", True),
     ("alpha-indigo-case-study", "alpha-indigo", "Alpha Indigo", "Brand launch",
-     "A new brand structure and a unique identity for the artificial intelligence agency.",
+     "A new brand structure and distinctive visual identity for an artificial intelligence agency.",
      "#00c8f8", "1567717485749-7M0LTFQ1T1DDIUWILAL8/AI_brand_05.png", True),
     ("otivo-case-study", "otivo", "Otivo", "Rebrand",
-     "A new brand strategy, name, tone of voice and visual language for Australia’s fastest-growing financial advice firm.",
+     "A new name, brand strategy, tone of voice and visual identity for an Australian financial advice company making advice more accessible.",
      "#0064ff", "ot-packaging.webp", True),
     ("task-case-study", "task", "TASK", "Brand and website",
      "A new brand, tone of voice and website for The After School Klub.",
@@ -494,14 +494,14 @@ assert not missing, f"Corrections not applied: {missing}"
 # ======================= WORK =======================
 work = f"""
 <section class="hero hero-work">
-  <div class="hero-inner wrap"><p class="eyebrow">Work</p><h1>Brands we’ve built, <em>and brands we’ve brought back.</em></h1></div>
+  <div class="hero-inner wrap"><p class="eyebrow">Our work</p><h1>New brands built <em>and old brands reborn</em></h1></div>
 </section>
 <section class="section">
   <div class="wrap"><div class="card-grid">{''.join(card(c) for c in LISTED)}</div></div>
 </section>"""
 page("work", "Work", work, active="Work", tone="light",
      description="Brand launches and refreshes by M | Academy for dcx, Applied EV, Athena, Cover Genius, Codafication, Hudson, Alpha Indigo, Otivo and TASK.",
-     og={"img": "cover-genius-brand-07-e3myp.webp", "eyebrow": "Work", "title": "Brands we’ve built, <em>and brands we’ve brought back.</em>"})
+     og={"img": "cover-genius-brand-07-e3myp.webp", "eyebrow": "Our work", "title": "New brands built <em>and old brands reborn</em>"})
 
 # ======================= SIMPLE PAGES =======================
 def simple(slug):
