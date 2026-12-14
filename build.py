@@ -83,7 +83,7 @@ FOOTER_COLS = [
 ]
 PAGES_BUILT = []
 SCREEN_JS = """
-(function(){var v=document.querySelectorAll('.screen-view,.app-stage');if(!v.length||!('IntersectionObserver' in window))return;
+(function(){var v=document.querySelectorAll('.screen-view,.app-stage,.ls-anim');if(!v.length||!('IntersectionObserver' in window))return;
 var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('playing',e.isIntersecting)})},{threshold:.25});
 v.forEach(function(e){o.observe(e)});})();"""
 ANALYTICS = ("\n<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
@@ -162,7 +162,7 @@ var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.p
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e){{var r=e.getBoundingClientRect();if(r.top>innerHeight)e.classList.add('reveal')}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -6% 0px'}});
-els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body or 'app-stage' in body else ''}
+els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body or 'app-stage' in body or 'ls-anim' in body else ''}
 </script>
 </body>
 </html>
@@ -413,7 +413,7 @@ def stats_strip(slug):
 
 
 # ======================= CASE STUDIES =======================
-def case_body(i):
+def legacy_case_body(i):
     slug, gallery, client, service, text, colour, img, listed = CASES[i]
     bl = blocks(slug)
     intro, sections, quotes = "", [], []
@@ -476,6 +476,175 @@ def case_body(i):
 <section class="gallery{' grid' if gallery == 'strip-tees' else ''}">
   <div class="wrap">{''.join(figs)}</div>
 </section>
+<a class="next-project{' on-dark' if nxt[5] in DARK else ''}" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
+  <span class="wrap"><span class="eyebrow">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span></span>
+</a>"""
+
+
+# ---------- consistent case-study template ----------
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "_source"))
+from cases import CASE_CONTENT, CHANNELS, FACETS
+
+# logo file in images/logos, brand colour for the "on brand colour" tile, and the logo colour on it
+LOGOS = {
+    "dcx-case-study": ("dcx", "#00a8d1", "#ffffff"),
+    "applied-ev-case-study": ("applied-ev", "#ff0000", "#ffffff"),
+    "athena-case-study": ("athena", "#ee2393", "#ffffff"),
+    "cover-genius-case-study": ("cover-genius", "#ffe700", "#1c1c1c"),
+    "codafication": ("codafication", "#00c8a0", "#ffffff"),
+    "hudson-case-study": ("hudson", "#00a3a6", "#ffffff"),
+    "alpha-indigo-case-study": ("alpha-indigo", "#3048a0", "#ffffff"),
+    "otivo-case-study": ("otivo", "#0064ff", "#ffffff"),
+    "task-case-study": ("task", "#ffe500", "#111111"),
+}
+
+# caption and title for every gallery image, looked up by file name
+CAPTIONS = {}
+for _g in SRC["galleries"].values():
+    for _it in _g:
+        _n = img_name(_it["assetUrl"]) or _it["assetUrl"]
+        CAPTIONS.setdefault(_n, _it)
+
+
+def _lum(hx):
+    r, g, b = (int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _neutral(hx):
+    v = [int(hx[i:i + 2], 16) for i in (1, 3, 5)]
+    return max(v) - min(v) < 40
+
+
+def logo_svg(name, label, variant="colour", fg="#ffffff"):
+    svg = open(os.path.join(ROOT, "images/logos", name + ".svg")).read().strip()
+    svg = svg.replace('<svg xmlns="http://www.w3.org/2000/svg"', f'<svg role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg"', 1)
+    if variant == "reversed":     # dark colours turn white; brand colours stay
+        svg = re.sub(r'fill="(#[0-9a-f]{6})"', lambda m: 'fill="#ffffff"' if _lum(m.group(1)) < .45 and _neutral(m.group(1)) else m.group(0), svg)
+    elif variant in ("black", "white", "brand"):
+        col = {"black": "#111111", "white": "#ffffff", "brand": fg}[variant]
+        svg = re.sub(r'fill="#[0-9a-f]{6}"', f'fill="{col}"', svg)
+    elif variant == "symbol":
+        m = re.search(r'data-sym-viewbox="([^"]+)"', svg)
+        svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{m.group(1)}"', svg, count=1)
+        svg = re.sub(r'<g class="lg-word">.*?</g>', "", svg, flags=re.S)
+    elif variant == "anim":       # number every path so CSS can stagger them
+        n = [0]
+        def num(m):
+            n[0] += 1
+            return f'<path style="--i:{n[0]}" '
+        svg = re.sub(r"<path ", num, svg)
+    return svg
+
+
+def logo_states(slug, client):
+    name, bg, fg = LOGOS[slug]
+    has_sym = "data-sym-viewbox" in open(os.path.join(ROOT, "images/logos", name + ".svg")).read()
+    tiles = [("colour", "Full colour", "#ffffff"), ("reversed", "Reversed", "#141414"),
+             ("brand", "On brand colour", bg), ("black", "Mono black", "#f2f0ea"), ("white", "Mono white", "#2b2b2b")]
+    if has_sym: tiles.append(("symbol", "Symbol", "#ffffff"))
+    cells = "".join(f'<figure class="ls ls-{v}" style="--bg:{b}"><div class="ls-art">{logo_svg(name, f"{client} logo, {l.lower()}", v, fg)}</div>'
+                    f'<figcaption>{l}</figcaption></figure>' for v, l, b in tiles)
+    anim = (f'<figure class="ls ls-anim" style="--bg:#ffffff"><div class="ls-art">{logo_svg(name, f"{client} logo, animated", "anim")}</div>'
+            f'<figcaption>Animated</figcaption></figure>')
+    return f'<div class="logo-states">{anim}<div class="ls-grid">{cells}</div></div>'
+
+
+def fig(name, client, sizes="(max-width: 760px) 100vw, 1400px"):
+    it = CAPTIONS.get(name, {})
+    t = (it.get("title") or "").strip(); cap = clean(it.get("body") or it.get("excerpt") or "")
+    alt = strip_tags(cap)[:140] or t or client
+    tag = img_tag(name, alt, sizes=sizes)
+    assert tag, f"Missing image {name}"
+    scroll = it.get("scroll")
+    if scroll:
+        w, h = DIMS[name]
+        end = round((1 - (9 / 16) * (w / h)) * 100, 3)
+        tag = tag.replace("<img ", f'<img style="--end:-{end}%" ', 1)
+        tag = (f'<div class="screen"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>'
+               f'<div class="screen-view">{tag}</div></div>')
+    fc = (f'<figcaption>{f"<span class=fig-title>{html.escape(t.capitalize() if t.isupper() else t)}</span>" if t else ""}{cap}</figcaption>' if (t or cap) else "")
+    return f"<figure{' class=screen-fig' if scroll else ''}>{tag}{fc}</figure>"
+
+
+def figs(names, client):
+    if not names: return ""
+    if len(names) == 1:
+        return f'<div class="figs one">{fig(names[0], client)}</div>'
+    return f'<div class="figs two">{"".join(fig(n, client, "(max-width: 760px) 100vw, 50vw") for n in names)}</div>'
+
+
+def case_body(i):
+    slug, gallery, client, service, text, colour, img, listed = CASES[i]
+    if slug not in CASE_CONTENT:
+        return legacy_case_body(i)
+    C = CASE_CONTENT[slug]
+    # intro line from the old page, with corrections applied
+    intro = ""
+    for b in blocks(slug):
+        if b["t"] == "html":
+            m = re.match(r"^<h1>(.*?)</h1>", clean(b["v"]), re.S)
+            if m: intro = re.sub(r"</?(strong|b|em|i)>", "", m.group(1)); break
+    for sl, old, new in CORRECTIONS:
+        if sl == slug and old in intro: intro = intro.replace(old, new)
+        if sl == slug: FIXED.add((sl, old))
+    light = colour in DARK
+    hero_html = APP_HERO.get(slug, "")
+    if slug in CASE_HERO:
+        h_img, h_cap, h_alt, *h_pos = CASE_HERO[slug]
+        h_tag = img_tag(h_img, h_alt, eager=True).replace("<img ", '<img fetchpriority="high" ' + (f'style="object-position:{h_pos[0]}" ' if h_pos else ''), 1)
+        hero_html = (f'\n<section class="case-hero"><div class="wrap"><figure>{h_tag}'
+                     f'{f"<figcaption>{h_cap}</figcaption>" if h_cap else ""}</figure></div></section>')
+    glance = (f'<section class="glance"><div class="wrap"><dl>'
+              f'<div><dt>Client</dt><dd>{client}</dd></div><div><dt>Sector</dt><dd>{C["sector"]}</dd></div>'
+              f'<div><dt>Year</dt><dd>{C["year"]}</dd></div>'
+              f'<div class="glance-did"><dt>What we did</dt><dd>{", ".join(C["did"])}</dd></div></dl></div></section>')
+    story = (f'<section class="section case-story"><div class="wrap story-grid">'
+             f'<div><p class="eyebrow">01</p><h2>The challenge</h2><div class="prose">{C["challenge"]}</div></div>'
+             f'<div><p class="eyebrow">02</p><h2>Our approach</h2><div class="prose">{C["approach"]}</div></div></div></section>')
+    facets = []
+    for key, label in FACETS:
+        if key not in C["brand"]: continue
+        txt, imgs = C["brand"][key]
+        extra = logo_states(slug, client) if key == "logo" and slug in LOGOS else ""
+        if key == "logo" and slug in LOGOS: imgs = []
+        facets.append(f'<div class="facet facet-{key}"><div class="facet-text"><h3>{label}</h3>{txt}</div>{extra}{figs(imgs, client)}</div>')
+    if "logo" not in C["brand"] and slug in LOGOS:
+        facets.append(f'<div class="facet facet-logo"><div class="facet-text"><h3>Logo</h3></div>{logo_states(slug, client)}</div>')
+    brand = (f'<section class="section case-brand"><div class="wrap"><p class="eyebrow">03</p><h2>The brand</h2>'
+             f'<p class="section-lead">Strategy first. It shapes the personality, the tone of voice, the visual language and the logo.</p>'
+             f'{"".join(facets)}</div></section>')
+    chans = []
+    hero_img = CASE_HERO.get(slug, [None])[0]
+    for key, label in CHANNELS:
+        names = [n for n in C["use"].get(key, []) if n != hero_img]
+        if names:
+            chans.append(f'<div class="channel"><h3>{label}</h3>{figs(names, client)}</div>')
+    use = (f'<section class="section case-use"><div class="wrap"><p class="eyebrow">04</p><h2>Brand in use</h2>'
+           f'{"".join(chans)}</div></section>') if chans else ""
+    stats = ""
+    if slug in STATS:
+        items, srcs = STATS[slug]
+        cells = "".join(f'<div class="stat"><span class="stat-value">{v}</span><span class="stat-label">{l}</span></div>' for v, l in items)
+        src = ' · '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in srcs)
+        stats = f'<div class="stats">{cells}</div>' + (f'<p class="stat-sources">Sources: {src}</p>' if src else "")
+    rec = C.get("recognition", [])
+    rec_html = (f'<div class="recognition"><h3>Recognition</h3><ul>{"".join(f"<li>{r}</li>" for r in rec)}</ul></div>') if rec else ""
+    q_html = "".join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption><strong>{n}</strong><span>{r}</span></figcaption></figure>'
+                     for q, n, r in C.get("quotes", []))
+    result = (f'<section class="section case-result" style="--c:{colour}"><div class="wrap"><p class="eyebrow">05</p><h2>The result</h2>'
+              f'<div class="prose result-lead">{C["result"]}</div>{stats}<div class="result-grid">{rec_html}'
+              f'{f"<div class=result-quotes>{q_html}</div>" if q_html else ""}</div></div></section>')
+    order = [c for c in CASES if c[7]]
+    nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
+    return f"""
+{page_head(service, client, colour, intro, light)}{hero_html}
+{glance}
+{story}
+{brand}
+{use}
+{result}
 <a class="next-project{' on-dark' if nxt[5] in DARK else ''}" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
   <span class="wrap"><span class="eyebrow">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span></span>
 </a>"""
