@@ -500,8 +500,11 @@ LOGOS = {
 }
 
 # brand families: logos shown together under the main logo states
-FAMILY = {
-    "cover-genius-case-study": [("cover-genius", "Cover Genius"), ("rental-cover", "RentalCover.com"), ("xcover", "XCover.com")],
+FAMILY = {   # slug: (heading, line, [(logo file, label)])
+    "cover-genius-case-study": ("One family", "Each brand stands on its own, built from the same shapes, type and angles.",
+                                [("cover-genius", "Cover Genius"), ("rental-cover", "RentalCover.com"), ("xcover", "XCover.com")]),
+    "hudson-case-study": ("International versions", "One identity for 23 countries, including a version for Chinese audiences.",
+                          [("hudson", "Hudson"), ("hudson-sl", "With strapline"), ("hudson-china", "For Chinese audiences")], "brand"),
 }
 
 # caption and title for every gallery image, looked up by file name
@@ -557,11 +560,13 @@ def logo_states(slug, client):
             f'<figcaption>Animated</figcaption></figure>')
     fam = ""
     if slug in FAMILY:
+        f_head, f_line, f_items, *f_mode = FAMILY[slug]
+        d_var, d_bg = ("brand", bg) if f_mode == ["brand"] else ("reversed", "#141414")
         top = "".join(f'<figure class="ls ls-anim" style="--bg:#ffffff"><div class="ls-art">{logo_svg(n, f"{l} logo", "anim")}</div>'
-                      f'<figcaption>{l}</figcaption></figure>' for n, l in FAMILY[slug])
-        dark = "".join(f'<figure class="ls" style="--bg:#141414"><div class="ls-art">{logo_svg(n, f"{l} logo, reversed", "reversed")}</div></figure>'
-                       for n, l in FAMILY[slug])
-        fam = (f'<div class="ls-family"><h4>One family</h4><p>Each brand stands on its own, built from the same shapes, type and angles.</p>'
+                      f'<figcaption>{l}</figcaption></figure>' for n, l in f_items)
+        dark = "".join(f'<figure class="ls" style="--bg:{d_bg}"><div class="ls-art">{logo_svg(n, f"{l} logo, reversed", d_var, fg)}</div></figure>'
+                       for n, l in f_items)
+        fam = (f'<div class="ls-family"><h4>{f_head}</h4><p>{f_line}</p>'
                f'<div class="ls-grid">{top}</div><div class="ls-grid">{dark}</div></div>')
     return f'<div class="logo-states">{anim}<div class="ls-grid">{cells}</div>{fam}</div>'
 
