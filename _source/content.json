@@ -3643,6 +3643,16 @@
     "assetUrl": "aev-web-solar.webp",
     "title": "Website",
     "body": ""
+   },
+   {
+    "assetUrl": "aev-warehouse.webp",
+    "title": "Blanc Robots at work",
+    "body": "<p>Applied EV’s autonomous Blanc Robots moving goods through a warehouse. Image: Applied EV.</p>"
+   },
+   {
+    "assetUrl": "aev-dhl-heathrow.webp",
+    "title": "Out in the world",
+    "body": "<p>An Applied EV autonomous vehicle running for DHL at London Heathrow. Image: Applied EV.</p>"
    }
   ]
  },

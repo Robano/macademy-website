@@ -71,6 +71,7 @@ CASE_CONTENT = {
         },
         "use": {
             "digital": ["aev-web-home.webp", "aev-web-workforce.webp", "aev-web-fleets.webp", "aev-web-solar.webp"],
+            "world": ["aev-warehouse.webp", "aev-dhl-heathrow.webp"],
         },
         "result": """<p>A clear brand strategy, a naming system for software and vehicles, and a new website that tells Applied EV’s story to customers, partners and investors.</p>""",
     },
