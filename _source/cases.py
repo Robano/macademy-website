@@ -237,7 +237,7 @@ CASE_CONTENT = {
             "logo": ("<p>A slick new identity that elevated Otivo into the same league as its prospective clients.</p>", ["otivo-logo-h-rgb-k.webp"]),
         },
         "use": {
-            "digital": ["otivo-web-full.webp", "ot-dashboard-01.webp", "phone-01.webp", "phone-07.webp"],
+            "digital": ["otivo-web-full.webp", "otivo-dashboard-full.webp", "otivo-app-onboarding.webp", "otivo-app-home-budget.webp"],
             "documents": ["ot-brochure.webp", "visual-language-02.webp"],
             "merchandise": ["ot-packaging.webp"],
         },

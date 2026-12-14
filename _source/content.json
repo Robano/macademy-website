@@ -3188,6 +3188,22 @@
     "scroll": true
    },
    {
+    "assetUrl": "otivo-dashboard-full.webp",
+    "title": "Dashboard",
+    "body": "<p>The Otivo dashboard: a personal life plan, the numbers that matter and the next step to be better off.</p>",
+    "scroll": true
+   },
+   {
+    "assetUrl": "otivo-app-onboarding.webp",
+    "title": "App onboarding",
+    "body": "<p>Free financial advice, backed by licensed advisers, with Ask Otivo on hand to answer any money question.</p>"
+   },
+   {
+    "assetUrl": "otivo-app-home-budget.webp",
+    "title": "The Otivo app",
+    "body": "<p>Personal advice, calculators and a daily budget that helps people spend smarter.</p>"
+   },
+   {
     "title": "Making Financial Advice accessible",
     "body": "<p class=\"\" style=\"white-space:pre-wrap;\">We wrote and designed a new product interface and website making financial advice easy.</p>",
     "assetUrl": "https://images.squarespace-cdn.com/content/v1/56d91f31356fb0f88657dce4/1670199052186-RPY6TP74DWETTXOPY6NZ/OT_Dashboard_01.png",
