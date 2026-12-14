@@ -705,3 +705,43 @@ strong { font-weight: 600; }
 .screen-view.playing img, .case .case-use .figs .screen-view.playing img, .figs.two > figure:last-child:nth-child(odd) .screen-view.playing img { animation-play-state: running; }
 .screen-view.playing:hover img, .case .case-use .figs .screen-view.playing:hover img { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .screen-view img, .case .case-use .figs .screen-view img { animation: none; } }
+
+/* ---------- dcx app hero as a guided demo: chapters on the left, the phone walks through the journey ---------- */
+.app-demo .app-phone { left: 67%; }
+.app-demo::after { background: radial-gradient(28% 45% at 67% 52%, rgba(255,219,0,.26), rgba(255,219,0,0) 70%),
+  linear-gradient(90deg, rgba(12,40,48,.92) 0%, rgba(12,40,48,.75) 32%, rgba(12,40,48,0) 52%); }
+.demo-steps { position: absolute; z-index: 2; left: 6%; top: 50%; transform: translateY(-50%); width: 36%; color: #fff; }
+.demo-kicker { margin: 0 0 1.4vw; font-size: clamp(11px, .95vw, 14px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8ce6f0; }
+.demo-steps ol { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: clamp(6px, .9vw, 14px); }
+.demo-steps li { counter-increment: s; position: relative; padding: clamp(8px, .9vw, 14px) 0 clamp(8px, .9vw, 14px) clamp(40px, 4vw, 58px); opacity: .45; transition: opacity .5s; }
+.demo-steps li::before { content: counter(s); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: clamp(28px, 2.7vw, 40px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: clamp(12px, 1vw, 15px); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); transition: background .4s, color .4s, box-shadow .4s; }
+.demo-steps li b { display: block; font-size: clamp(15px, 1.75vw, 26px); line-height: 1.15; letter-spacing: -.01em; }
+.demo-steps li span { display: block; font-size: clamp(11px, 1vw, 15px); color: #b9d6dc; margin-top: 2px; max-height: 0; overflow: hidden; transition: max-height .5s; }
+.demo-steps li.on { opacity: 1; } .demo-steps li.on span { max-height: 3em; }
+.demo-steps li.on::before { background: #ffdb00; color: #111; box-shadow: none; }
+.demo-steps li.done { opacity: .7; } .demo-steps li.done::before { content: "✓"; background: #00a8d1; color: #fff; box-shadow: none; }
+/* screens: iOS-style push driven by the script */
+.app-demo .app-screen img { animation: none; transform: translateX(100%); transition: none; z-index: 0; }
+.app-demo .app-screen img.on { transform: none; z-index: 2; transition: transform .55s cubic-bezier(.3,.7,.2,1); }
+.app-demo .app-screen img.prev { transform: translateX(-28%); z-index: 1; transition: transform .55s cubic-bezier(.3,.7,.2,1); }
+.demo-tap { position: absolute; z-index: 5; width: 17%; aspect-ratio: 1; margin: -8.5% 0 0 -8.5%; border-radius: 50%; background: rgba(0,168,209,.28);
+  box-shadow: 0 0 0 2px rgba(0,168,209,.85), 0 6px 18px rgba(0,0,0,.18); opacity: 0; transform: scale(.4); pointer-events: none; }
+.demo-tap.go { animation: demo-tap .9s ease-out both; }
+@keyframes demo-tap { 0% { opacity: 0; transform: scale(1.3); } 30% { opacity: 1; transform: scale(.75); } 55% { opacity: .9; transform: scale(.65); } 100% { opacity: 0; transform: scale(1.6); } }
+.demo-amt { position: absolute; z-index: 3; left: 50%; top: 35.6%; transform: translate(-50%, -50%); padding: 0 6%; background: #fff; color: #111;
+  font-weight: 600; font-size: clamp(14px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.3; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.app-demo.buying .demo-amt { opacity: 1; transition-delay: .9s; }
+.demo-toast { position: absolute; z-index: 6; left: 6%; right: 6%; bottom: 4%; display: flex; align-items: center; gap: 6%; padding: 5% 6%; border-radius: 14px;
+  background: #17313a; color: #fff; font-weight: 600; font-size: clamp(9px, 1.05vw, 14px); line-height: 1.25; box-shadow: 0 12px 30px -8px rgba(0,0,0,.5);
+  opacity: 0; transform: translateY(30%); transition: opacity .4s, transform .4s; }
+.demo-toast i { flex: none; width: 2em; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #ffdb00; color: #111; font-style: normal; font-weight: 800; }
+.app-demo.bought .demo-toast { opacity: 1; transform: none; transition-delay: .6s; }
+@media (max-width: 760px) {
+  .app-demo .app-phone { left: 50%; top: 44%; height: 70%; }
+  .app-demo::after { background: linear-gradient(0deg, rgba(12,40,48,.95) 0%, rgba(12,40,48,.6) 24%, rgba(12,40,48,0) 40%); }
+  .demo-steps { left: 6%; right: 6%; width: auto; top: auto; bottom: 4%; transform: none; text-align: center; }
+  .demo-kicker { display: none; } .demo-steps li { display: none; padding-left: 0; } .demo-steps li::before { display: none; }
+  .demo-steps li.on { display: block; } }
+@media (prefers-reduced-motion: reduce) {
+  .app-demo .app-screen img { transform: translateX(100%) !important; } .app-demo .app-screen img:last-child { transform: none !important; } }
