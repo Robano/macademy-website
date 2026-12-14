@@ -276,7 +276,7 @@ CASE_CONTENT = {
             "logo": ("<p>A bold, condensed wordmark that works on vans, windows and screens.</p>", []),
         },
         "use": {
-            "digital": ["task-web-01.webp"],
+            "digital": ["task-web-full.webp"],
             "signage": ["task-signage-01.webp", "task-window-02.webp"],
         },
         "result": """<p>An all-encompassing new brand and website, laying the foundations for TASK to keep growing.</p>""",
