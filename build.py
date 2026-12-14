@@ -523,7 +523,9 @@ def _neutral(hx):
 
 
 def logo_svg(name, label, variant="colour", fg="#ffffff"):
-    svg = open(os.path.join(ROOT, "images/logos", name + ".svg")).read().strip()
+    mono = os.path.join(ROOT, "images/logos", name + "-mono.svg")
+    src = mono if variant in ("black", "white", "brand") and os.path.exists(mono) else os.path.join(ROOT, "images/logos", name + ".svg")
+    svg = open(src).read().strip()
     svg = svg.replace('<svg xmlns="http://www.w3.org/2000/svg"', f'<svg role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg"', 1)
     if variant == "reversed":     # dark colours turn white; brand colours stay
         svg = re.sub(r'fill="(#[0-9a-f]{6})"', lambda m: 'fill="#ffffff"' if _lum(m.group(1)) < .45 and _neutral(m.group(1)) else m.group(0), svg)
