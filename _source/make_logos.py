@@ -270,7 +270,13 @@ def xcover():
     write("xcover", sym, word)
 
 
+def hudson_versions():
+    """Supplied EPS: the strapline version and the version for Chinese audiences."""
+    for f, name in [("eba40b0d-Hudson_logo_SL_4c.eps", "hudson-sl"), ("56036ea2-Hudson_logo_China_4c.eps", "hudson-china")]:
+        write(name, [], [(d, "#00a3a6", bb) for d, f2, bb in eps_shapes(UP + f)])
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["dcx", "otivo", "aev", "athena", "cover_genius", "crunchwork", "hudson", "alpha_indigo", "task"]
+    which = sys.argv[1:] or ["dcx", "otivo", "aev", "athena", "cover_genius", "crunchwork", "hudson", "hudson_versions", "alpha_indigo", "task", "rental_cover", "xcover"]
     for w in which:
         globals()[w]()
