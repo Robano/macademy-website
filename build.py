@@ -884,6 +884,18 @@ os.replace(f"{ROOT}/404-tmp/index.html", f"{ROOT}/404.html"); os.rmdir(f"{ROOT}/
 s = open(f"{ROOT}/404.html").read().replace('href="../', 'href="/').replace('src="../', 'src="/')
 open(f"{ROOT}/404.html", "w").write(s)
 
+# old Squarespace gallery addresses: permanent redirect pages to the matching case study
+OLD_PATHS = {"athena": "athena-case-study", "otivo": "otivo-case-study", "cover-genius": "cover-genius-case-study",
+             "alpha-indigo": "alpha-indigo-case-study", "hudson-rebrand": "hudson-case-study", "codafication-gallery": "codafication",
+             "task": "task-case-study", "strip-tees": "strip-tees-case-study", "clients": "work"}
+for old, new in OLD_PATHS.items():
+    os.makedirs(f"{ROOT}/{old}", exist_ok=True)
+    open(f"{ROOT}/{old}/index.html", "w").write(
+        f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Moved</title>'
+        f'<link rel="canonical" href="https://{DOMAIN}/{new}/"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url=/{new}/"><script>location.replace("/{new}/")</script></head>'
+        f'<body><p>This page has moved to <a href="/{new}/">{DOMAIN}/{new}/</a>.</p></body></html>\n')
+
 open(f"{ROOT}/CNAME", "w").write(DOMAIN + "\n")
 open(f"{ROOT}/assets/favicon.svg", "w").write(FAVICON)
 open(f"{ROOT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
