@@ -696,3 +696,12 @@ strong { font-weight: 600; }
 @keyframes kid-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
 @keyframes kid-wave { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-6%) rotate(-3deg); } 60% { transform: translateY(0) rotate(3deg); } }
 @media (max-width: 900px) { .kids-band { grid-column: 1; } }
+
+/* Website screens: always full width, 16:9 window, the whole page scrolls slowly top to bottom */
+.case .case-use .figs.two > figure.screen-fig, .figs > figure.screen-fig { grid-column: 1 / -1 !important; }
+.screen-view img, .case .case-use .figs .screen-view img, .figs.two > figure:last-child:nth-child(odd) .screen-view img {
+  display: block; width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: fill; border-radius: 0; background: none;
+  will-change: transform; animation: page-scroll 34s ease-in-out infinite alternate; animation-play-state: paused; }
+.screen-view.playing img, .case .case-use .figs .screen-view.playing img, .figs.two > figure:last-child:nth-child(odd) .screen-view.playing img { animation-play-state: running; }
+.screen-view.playing:hover img, .case .case-use .figs .screen-view.playing:hover img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .screen-view img, .case .case-use .figs .screen-view img { animation: none; } }
