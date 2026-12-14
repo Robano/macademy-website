@@ -47,8 +47,7 @@ CASE_CONTENT = {
             "logo": ("<p>The stylised wings of the x represent the brand’s freedom-loving purpose, in the four colours of the palette.</p>", ["dcx-logo.webp"]),
         },
         "use": {
-            "digital": ["dcx-web-full.webp", "dcx-coach-full.webp", "dcx-prime-full.webp"],
-            "social": ["dcx-app-social.webp"],
+            "digital": ["dcx-web-full.webp", "dcx-app-trading.webp", "dcx-app-onboarding.webp", "dcx-coach-full.webp", "dcx-prime-full.webp"],
             "documents": ["dcx-magazine-03.webp", "dcx-magazine.webp"],
             "merchandise": ["dcx-brand-in-use.webp"],
         },

@@ -3556,6 +3556,16 @@
     "title": "dcx prime",
     "body": "<p>The platform for institutional investors.</p>",
     "scroll": true
+   },
+   {
+    "assetUrl": "dcx-app-trading.webp",
+    "title": "The dcx app",
+    "body": "<p>Buy, sell and track crypto in one place, with clear prices, a simple portfolio view and no jargon.</p>"
+   },
+   {
+    "assetUrl": "dcx-app-onboarding.webp",
+    "title": "Sign-up and verification",
+    "body": "<p>A friendly, step-by-step onboarding flow that makes identity checks and security feel simple.</p>"
    }
   ],
   "applied-ev": [
