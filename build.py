@@ -272,8 +272,9 @@ def logo_li(i):
     return (f'<li><img src="{{R}}images/clients/{src}" alt="{CLIENT_NAMES[i]}" width="{round(w)}" height="{round(h)}" '
             f'style="--w:{em}em" loading="lazy"></li>')
 logos = "".join(logo_li(i) for i in range(len(CLIENT_FILES)))
-SPECIALTIES = ["Brand strategy", "Brand identity + logo design", "Tone of voice", "Copywriting", "Advertising",
-               "Digital", "Design", "Magazine + book design", "Retail design", "Interiors", "Merchandise"]
+SPECIALTIES = ["Brand strategy", "Naming", "Brand identity + logo design", "Brand architecture",
+               "Tone of voice + copywriting", "Product + UX design", "Website design", "Illustration + iconography",
+               "Advertising + campaigns", "Video + motion", "Print, packaging + publications", "Signage, retail + merchandise"]
 
 home = f"""
 <section class="hero hero-home">
