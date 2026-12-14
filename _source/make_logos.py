@@ -161,17 +161,16 @@ def dcx():
 
 
 def otivo():
-    txt = open(UP + "1afb56fe-Otivo_logo_v_B_W_k.svg").read()
+    """Supplied SVG (Otivo_logo_v_RGB_k): blue ring with red swoosh, dark wordmark."""
+    txt = open(UP + "b437b061-Otivo_logo_v_RGB_k.svg").read()
     shapes = list(shapes_from_svg_text(txt))
     sym = [s for s in shapes if s[2][3] < 360]
-    word = [(d, "#101010", bb) for d, f, bb in shapes if bb[3] >= 360]
-    # outer swoosh red, inner ring with ticks blue (from the colour logo)
-    sym.sort(key=lambda s: (s[2][2] - s[2][0]) * (s[2][3] - s[2][1]), reverse=True)
-    cols = {}
-    for d, f, bb in sym:
-        cols[d] = "#ff0000" if bb[0] > 100 else "#0064ff"
-    sym = [(d, cols[d], bb) for d, f, bb in sym]
+    word = [s for s in shapes if s[2][3] >= 360]
     write("otivo", sym, word)
+    # single-colour versions use the official black-and-white artwork, which separates the ring and swoosh
+    bw = list(shapes_from_svg_text(open(UP + "1afb56fe-Otivo_logo_v_B_W_k.svg").read()))
+    write("otivo-mono", [(d, "#111111", bb) for d, f, bb in bw if bb[3] < 360],
+          [(d, "#111111", bb) for d, f, bb in bw if bb[3] >= 360])
 
 
 def aev():
