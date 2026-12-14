@@ -655,7 +655,7 @@ strong { font-weight: 600; }
 .case .case-use .figs.two > figure:last-child:nth-child(even):nth-child(2) { grid-column: 1 / -1; }
 .case .case-use .figs figcaption, .case .case-use .figs figcaption .fig-title { color: rgba(255,255,255,.72); }
 .case .case-use .figs figcaption a { color: #fff; }
-.case .case-use .figs img { background: #1c1c1c; }
+.case .case-use .figs img { background: #f4f3ef; }   /* transparent mock-ups were designed on light backgrounds */
 .case .case-use .screen { border-color: #333; }
 
 /* The result on the brand colour */
