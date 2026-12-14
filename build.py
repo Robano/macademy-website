@@ -499,6 +499,11 @@ LOGOS = {
     "task-case-study": ("task", "#ffe500", "#111111"),
 }
 
+# brand families: logos shown together under the main logo states
+FAMILY = {
+    "cover-genius-case-study": [("cover-genius", "Cover Genius"), ("rental-cover", "RentalCover.com"), ("xcover", "XCover.com")],
+}
+
 # caption and title for every gallery image, looked up by file name
 CAPTIONS = {}
 for _g in SRC["galleries"].values():
@@ -548,7 +553,15 @@ def logo_states(slug, client):
                     f'<figcaption>{l}</figcaption></figure>' for v, l, b in tiles)
     anim = (f'<figure class="ls ls-anim" style="--bg:#ffffff"><div class="ls-art">{logo_svg(name, f"{client} logo, animated", "anim")}</div>'
             f'<figcaption>Animated</figcaption></figure>')
-    return f'<div class="logo-states">{anim}<div class="ls-grid">{cells}</div></div>'
+    fam = ""
+    if slug in FAMILY:
+        top = "".join(f'<figure class="ls ls-anim" style="--bg:#ffffff"><div class="ls-art">{logo_svg(n, f"{l} logo", "anim")}</div>'
+                      f'<figcaption>{l}</figcaption></figure>' for n, l in FAMILY[slug])
+        dark = "".join(f'<figure class="ls" style="--bg:#141414"><div class="ls-art">{logo_svg(n, f"{l} logo, reversed", "reversed")}</div></figure>'
+                       for n, l in FAMILY[slug])
+        fam = (f'<div class="ls-family"><h4>One family</h4><p>Each brand stands on its own, built from the same shapes, type and angles.</p>'
+               f'<div class="ls-grid">{top}</div><div class="ls-grid">{dark}</div></div>')
+    return f'<div class="logo-states">{anim}<div class="ls-grid">{cells}</div>{fam}</div>'
 
 
 def fig(name, client, sizes="(max-width: 760px) 100vw, 1400px"):
@@ -596,23 +609,25 @@ def case_body(i):
         h_tag = img_tag(h_img, h_alt, eager=True).replace("<img ", '<img fetchpriority="high" ' + (f'style="object-position:{h_pos[0]}" ' if h_pos else ''), 1)
         hero_html = (f'\n<section class="case-hero"><div class="wrap"><figure>{h_tag}'
                      f'{f"<figcaption>{h_cap}</figcaption>" if h_cap else ""}</figure></div></section>')
+    sec = lambda n, t: f'<div class="sec-head"><span class="sec-num" aria-hidden="true">{n}</span><h2>{t}</h2></div>'
     glance = (f'<section class="glance"><div class="wrap"><dl>'
               f'<div><dt>Client</dt><dd>{client}</dd></div><div><dt>Sector</dt><dd>{C["sector"]}</dd></div>'
               f'<div><dt>Year</dt><dd>{C["year"]}</dd></div>'
               f'<div class="glance-did"><dt>What we did</dt><dd>{", ".join(C["did"])}</dd></div></dl></div></section>')
     story = (f'<section class="section case-story"><div class="wrap story-grid">'
-             f'<div><p class="eyebrow">01</p><h2>The challenge</h2><div class="prose">{C["challenge"]}</div></div>'
-             f'<div><p class="eyebrow">02</p><h2>Our approach</h2><div class="prose">{C["approach"]}</div></div></div></section>')
+             f'<div>{sec("01", "The challenge")}<div class="prose">{C["challenge"]}</div></div>'
+             f'<div>{sec("02", "Our approach")}<div class="prose">{C["approach"]}</div></div></div></section>')
     facets = []
     for key, label in FACETS:
         if key not in C["brand"]: continue
         txt, imgs = C["brand"][key]
         extra = logo_states(slug, client) if key == "logo" and slug in LOGOS else ""
         if key == "logo" and slug in LOGOS: imgs = []
-        facets.append(f'<div class="facet facet-{key}"><div class="facet-text"><h3>{label}</h3>{txt}</div>{extra}{figs(imgs, client)}</div>')
+        tonly = " text-only" if not imgs and not extra else ""
+        facets.append(f'<div class="facet facet-{key}{tonly}"><div class="facet-text"><h3>{label}</h3>{txt}</div>{extra}{figs(imgs, client)}</div>')
     if "logo" not in C["brand"] and slug in LOGOS:
         facets.append(f'<div class="facet facet-logo"><div class="facet-text"><h3>Logo</h3></div>{logo_states(slug, client)}</div>')
-    brand = (f'<section class="section case-brand"><div class="wrap"><p class="eyebrow">03</p><h2>The brand</h2>'
+    brand = (f'<section class="section case-brand"><div class="wrap">{sec("03", "The brand")}'
              f'<p class="section-lead">Strategy first. It shapes the personality, the tone of voice, the visual language and the logo.</p>'
              f'{"".join(facets)}</div></section>')
     chans = []
@@ -621,7 +636,7 @@ def case_body(i):
         names = [n for n in C["use"].get(key, []) if n != hero_img]
         if names:
             chans.append(f'<div class="channel"><h3>{label}</h3>{figs(names, client)}</div>')
-    use = (f'<section class="section case-use"><div class="wrap"><p class="eyebrow">04</p><h2>Brand in use</h2>'
+    use = (f'<section class="section case-use"><div class="wrap">{sec("04", "Brand in use")}'
            f'{"".join(chans)}</div></section>') if chans else ""
     stats = ""
     if slug in STATS:
@@ -633,12 +648,14 @@ def case_body(i):
     rec_html = (f'<div class="recognition"><h3>Recognition</h3><ul>{"".join(f"<li>{r}</li>" for r in rec)}</ul></div>') if rec else ""
     q_html = "".join(f'<figure class="quote"><blockquote>“{html.escape(q)}”</blockquote><figcaption><strong>{n}</strong><span>{r}</span></figcaption></figure>'
                      for q, n, r in C.get("quotes", []))
-    result = (f'<section class="section case-result" style="--c:{colour}"><div class="wrap"><p class="eyebrow">05</p><h2>The result</h2>'
+    rstyle = ' style="--c:#ff0000;--on:#111111"' if colour == "#111111" else ""   # dark brands: avoid two dark bands in a row
+    result = (f'<section class="section case-result"{rstyle}><div class="wrap">{sec("05", "The result")}'
               f'<div class="prose result-lead">{C["result"]}</div>{stats}<div class="result-grid">{rec_html}'
               f'{f"<div class=result-quotes>{q_html}</div>" if q_html else ""}</div></div></section>')
     order = [c for c in CASES if c[7]]
     nxt = order[(order.index(CASES[i]) + 1) % len(order)] if listed else order[0]
-    return f"""
+    on = "#ffffff" if light else "#111111"
+    return f"""<div class="case" style="--c:{colour};--on:{on}">
 {page_head(service, client, colour, intro, light)}{hero_html}
 {glance}
 {story}
@@ -647,7 +664,7 @@ def case_body(i):
 {result}
 <a class="next-project{' on-dark' if nxt[5] in DARK else ''}" href="{{R}}{nxt[0]}/" style="--c:{nxt[5]}">
   <span class="wrap"><span class="eyebrow">Next project</span><span class="next-title">{nxt[2]} {ARROW}</span></span>
-</a>"""
+</a></div>"""
 
 
 for i, c in enumerate(CASES):
