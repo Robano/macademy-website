@@ -82,6 +82,17 @@ FOOTER_COLS = [
     ("Contact", [("Start a project", "contact-us/")]),
 ]
 PAGES_BUILT = []
+DEMO_JS = """
+(function(){var f=document.querySelector('.app-demo');if(!f)return;var im=f.querySelectorAll('.app-screen img'),li=f.querySelectorAll('.demo-steps li'),
+tap=f.querySelector('.demo-tap'),amt=f.querySelector('.demo-amt'),toast=f.querySelector('.demo-toast'),k=0,t=null,D=3400;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function show(n){var p=k;k=n;im.forEach(function(e,i){e.classList.toggle('on',i===k);e.classList.toggle('prev',i===p&&p!==k)});
+var ch=+im[k].dataset.ch;li.forEach(function(e,i){e.classList.toggle('on',i===ch);e.classList.toggle('done',i<ch)});
+f.classList.toggle('buying',/13@/.test(im[k].src));f.classList.toggle('bought',k===im.length-1);
+tap.classList.remove('go');var d=im[k].dataset.tap;if(d){var xy=d.split(',');tap.style.left=xy[0]+'%';tap.style.top=xy[1]+'%';
+setTimeout(function(){void tap.offsetWidth;tap.classList.add('go')},D*.55)}}
+function step(){show((k+1)%im.length)}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){show(k);t=setInterval(step,D)}else if(!e.isIntersecting&&t){clearInterval(t);t=null}})},{threshold:.25}).observe(f);})();"""
 SCREEN_JS = """
 (function(){var v=document.querySelectorAll('.screen-view,.app-stage,.ls-anim');if(!v.length||!('IntersectionObserver' in window))return;
 var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('playing',e.isIntersecting)})},{threshold:.25});
@@ -162,7 +173,7 @@ var els=document.querySelectorAll('.card,.gallery figure,.stat,.focus-list li,.p
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e){{var r=e.getBoundingClientRect();if(r.top>innerHeight)e.classList.add('reveal')}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -6% 0px'}});
-els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body or 'app-stage' in body or 'ls-anim' in body else ''}
+els.forEach(function(e){{if(e.classList.contains('reveal'))io.observe(e)}});}})();{SCREEN_JS if 'screen-view' in body or 'app-stage' in body or 'ls-anim' in body else ''}{DEMO_JS if 'app-demo' in body else ''}
 </script>
 </body>
 </html>
@@ -338,25 +349,36 @@ CORRECTIONS = [
 OG_IMG = {"dcx-case-study": "dcx-purpose.webp"}   # share image when the hero isn't a photo
 
 
-def app_stage(story, wall, alt):
-    """Animated hero: a phone cycling through app screens over a slowly drifting wall of screens."""
+def app_stage(steps, wall, alt, chapters):
+    """Animated hero: a guided demo of the app. A phone walks through a real user journey, with taps,
+    while the chapter list beside it tracks progress, over a slowly drifting wall of screens."""
     cols = [wall[i::6] for i in range(6)]
     col_html = "".join(
         f'<div class="wall-col">{"".join(f"<img src={chr(34)}{{R}}images/app/{n}.webp{chr(34)} alt={chr(34)}{chr(34)} width=375 height=800 loading=eager decoding=async>" for n in c + c)}</div>'
         for c in cols)
     phone = "".join(
-        f'<img src="{{R}}images/app/{n}@2x.webp" alt="" width="375" height="800" style="--i:{k}"{" fetchpriority=high" if k == 0 else ""}>'
-        for k, n in enumerate(story))
-    return (f'\n<section class="case-hero"><div class="wrap"><figure class="app-stage" role="img" aria-label="{alt}" style="--n:{len(story)}">'
+        f'<img src="{{R}}images/app/{st[0]}@2x.webp" alt="" width="375" height="800" data-ch="{st[3]}"'
+        f'{f" data-tap={chr(34)}{st[1]},{st[2]}{chr(34)}" if st[1] is not None else ""}{" class=on" if k == 0 else ""}{" fetchpriority=high" if k == 0 else ""}>'
+        for k, st in enumerate(steps))
+    chs = "".join(f'<li{" class=on" if k == 0 else ""}><b>{t}</b><span>{d}</span></li>' for k, (t, d) in enumerate(chapters))
+    return (f'\n<section class="case-hero"><div class="wrap"><figure class="app-stage app-demo" role="img" aria-label="{alt}">'
             f'<div class="app-wall" aria-hidden="true">{col_html}</div>'
-            f'<div class="app-phone" aria-hidden="true"><div class="app-screen">{phone}</div></div></figure></div></section>')
+            f'<div class="demo-steps" aria-hidden="true"><p class="demo-kicker">How the app works</p><ol>{chs}</ol></div>'
+            f'<div class="app-phone" aria-hidden="true"><div class="app-screen">{phone}'
+            f'<span class="demo-amt">A$250</span><span class="demo-tap"></span>'
+            f'<span class="demo-toast"><i>✓</i>You bought A$250 of bitcoin</span></div></div></figure></div></section>')
 
 
 APP_HERO = {
+    # (screen, tap x %, tap y %, chapter) — taps land on the real buttons in each screen
     "dcx-case-study": app_stage(
-        ["dcx-app-00", "dcx-app-02", "dcx-app-07", "dcx-app-13", "dcx-app-14", "dcx-app-15"],
+        [("dcx-app-00", 50, 92, 0), ("dcx-app-05", 50, 80, 0), ("dcx-app-06", 50, 67, 1), ("dcx-app-07", None, None, 1),
+         ("dcx-app-02", 50, 83, 2), ("dcx-app-14", 28, 67, 3), ("dcx-app-13", 47, 75.5, 3), ("dcx-app-15", None, None, 4)],
         [f"dcx-app-{i:02d}" for i in (3, 12, 15, 0, 9, 16, 5, 13, 17, 2, 14, 8, 18, 4, 11, 7, 10, 6)],
-        "The dcx app: sign-up, Face ID, buying bitcoin, trading and the portfolio view"),
+        "A demo of the dcx app: sign up, verify your identity, set up Face ID, buy bitcoin and track your portfolio",
+        [("Sign up for free", "An account in a few taps"), ("Verify your identity", "Done in about two minutes"),
+         ("Secure it with Face ID", "Bank-grade security, built in"), ("Buy your first bitcoin", "Pay by card or Apple Pay"),
+         ("Watch it grow", "Your whole portfolio in one place")]),
 }
 
 CASE_HERO = {   # hero shot under the page title: (image, visible caption or "", alt text)
