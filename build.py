@@ -365,7 +365,7 @@ CASE_HERO = {   # hero shot under the page title: (image, visible caption or "",
     "codafication": ("crunchworklaunch-104-1536x1025.webp", "The Codafication team at the Crunchwork launch.", "The Codafication team at the Crunchwork launch", "50% 30%"),
     "hudson-case-study": ("hudson-signage-05.webp", "", "Hudson building signage with the new identity in English and Chinese"),
     "alpha-indigo-case-study": ("ai-brand-02.webp", "", "Alpha Indigo brand book spread: As explorers we love freedom"),
-    "otivo-case-study": ("phone-07.webp", "", "Two phones showing the Otivo app on a blue background"),
+    "otivo-case-study": ("otivo-app-onboarding.webp", "", "Four Otivo app onboarding screens: free financial advice, licensed advisers and Ask Otivo"),
     "task-case-study": ("task-signage-01.webp", "", "The After School Klub van wrapped in the green TASK identity"),
     "strip-tees-case-study": ("matildas-pop-18.webp", "", "A man wearing a Strip Tees Matildas T-shirt", "50% 8%"),
 }
