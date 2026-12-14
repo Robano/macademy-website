@@ -237,7 +237,8 @@ CASE_CONTENT = {
         },
         "use": {
             "digital": ["otivo-web-full.webp", "otivo-dashboard-full.webp", "otivo-app-onboarding.webp", "otivo-app-home-budget.webp"],
-            "documents": ["ot-brochure.webp", "visual-language-02.webp"],
+            "documents": ["otivo-brochure-outside.webp", "otivo-brochure-inside.webp", "visual-language-02.webp"],
+            "signage": ["otivo-trade-show.webp"],
             "merchandise": ["ot-packaging.webp"],
         },
         "result": """<p>In twelve months, we delivered a new brand strategy, identity, tone of voice and visual language, stationery, templates, advertising, and mobile-optimised websites and apps. The result: an 833% increase in users and more than 400% growth in revenue.</p>""",
