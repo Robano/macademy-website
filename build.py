@@ -363,22 +363,18 @@ def app_stage(steps, wall, alt, chapters):
     chs = "".join(f'<li{" class=on" if k == 0 else ""}><b>{t}</b><span>{d}</span></li>' for k, (t, d) in enumerate(chapters))
     return (f'\n<section class="case-hero"><div class="wrap"><figure class="app-stage app-demo" role="img" aria-label="{alt}">'
             f'<div class="app-wall" aria-hidden="true">{col_html}</div>'
-            f'<div class="demo-steps" aria-hidden="true"><p class="demo-kicker">How the app works</p><ol>{chs}</ol></div>'
             f'<div class="app-phone" aria-hidden="true"><div class="app-screen">{phone}'
-            f'<span class="demo-amt">A$250</span><span class="demo-tap"></span>'
+            f'<span class="demo-tap"></span>'
             f'<span class="demo-toast"><i>✓</i>You bought A$250 of bitcoin</span></div></div></figure></div></section>')
 
 
 APP_HERO = {
     # (screen, tap x %, tap y %, chapter) — taps land on the real buttons in each screen
     "dcx-case-study": app_stage(
-        [("dcx-app-00", 50, 92, 0), ("dcx-app-05", 50, 80, 0), ("dcx-app-06", 50, 67, 1), ("dcx-app-07", None, None, 1),
-         ("dcx-app-02", 50, 83, 2), ("dcx-app-14", 28, 67, 3), ("dcx-app-13", 47, 75.5, 3), ("dcx-app-15", None, None, 4)],
-        [f"dcx-app-{i:02d}" for i in (3, 12, 15, 0, 9, 16, 5, 13, 17, 2, 14, 8, 18, 4, 11, 7, 10, 6)],
-        "A demo of the dcx app: sign up, verify your identity, set up Face ID, buy bitcoin and track your portfolio",
-        [("Sign up for free", "An account in a few taps"), ("Verify your identity", "Done in about two minutes"),
-         ("Secure it with Face ID", "Bank-grade security, built in"), ("Buy your first bitcoin", "Pay by card or Apple Pay"),
-         ("Watch it grow", "Your whole portfolio in one place")]),
+        [("dcx-v2-00", 50, 84.8, 0), ("dcx-v2-05", 50, 91.5, 0), ("dcx-v2-06", 50, 66.9, 1), ("dcx-v2-07", None, None, 1),
+         ("dcx-v2-02", 50, 83.5, 2), ("dcx-v2-14", 28.9, 53.4, 3), ("dcx-v2-13", 50, 92, 3), ("dcx-v2-15", None, None, 4)],
+        [f"dcx-v2-{k}" for k in ("14", "00", "15", "05", "13", "02", "07", "06", "15", "14", "00", "13")],
+        "A demo of the dcx app: sign up, verify your identity, set up Face ID, buy bitcoin and track your portfolio", []),
 }
 
 CASE_HERO = {   # hero shot under the page title: (image, visible caption or "", alt text)
