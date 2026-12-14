@@ -127,7 +127,7 @@ CASE_CONTENT = {
             "voice": ("<p>A simple, consistent set of messages that lets Cover Genius explain what it does — and why it matters — in every market.</p>", []),
             "visual": ("<p>As a nod to the previous brand colour, we stripped out the magenta to create a fresh new palette led by yellow, with angled lines and a new illustration style.</p>",
                        ["cover-genius-brand-04a.webp", "cover-genius-illo-01.webp"]),
-            "logo": ("<p>A suite of logos built from the same brightly coloured building blocks. In the Cover Genius logo, the ‘C’ protects the ‘G’, and the chevrons always point upwards. The same shapes spell out XCover and Rental Cover.</p>",
+            "logo": ("<p>The brief was a whole collection of brands that each work on their own, yet are unmistakably together. So we built a suite of logos from the same brightly coloured building blocks. In the Cover Genius logo, the ‘C’ protects the ‘G’, and the chevrons always point upwards. The same shapes, type and angles create RentalCover.com and XCover.com, each with a character of its own but clearly part of the family.</p>",
                      ["cover-genius-logo-01.webp", "cover-genius-logo-03.webp", "cover-genius-logo-02.webp", "cover-genius-brand-08.webp", "cover-genius-brand-10.webp"]),
         },
         "use": {

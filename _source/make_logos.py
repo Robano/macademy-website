@@ -243,6 +243,34 @@ def task():
     write("task", sym, word)
 
 
+def rental_cover():
+    """Supplied EPS (RC_COM_logo_RGB_k_hori); blue sampled from the brand artwork."""
+    shapes = eps_shapes(UP + "4f26af43-RC_COM_logo_RGB_k_hori.eps")
+    sym = [(d, "#478dca", bb) for d, f, bb in shapes if f != "#000000"]
+    word = [(d, "#1c1c1c", bb) for d, f, bb in shapes if f == "#000000"]
+    write("rental-cover", sym, word)
+
+
+def xcover():
+    """Traced from the Cover Genius logo-suite artwork (no vector supplied yet)."""
+    im = Image.open(ORIG + "cover-genius-logo-03.webp").convert("RGBA").crop((120, 770, 480, 1010))
+    base = Image.new("RGBA", im.size, (51, 51, 51, 255)); base.alpha_composite(im)
+    rgb = base.convert("RGB")
+    # make the dark background white so the tracer drops it; keep yellow and turn white text black
+    px = rgb.load()
+    for y in range(rgb.height):
+        for x in range(rgb.width):
+            r, g, b = px[x, y]
+            if b < 120 and r > 150: px[x, y] = (250, 232, 10)          # yellow X
+            elif r > 150 and g > 150 and b > 150: px[x, y] = (0, 0, 0)  # white text
+            else: px[x, y] = (255, 255, 255)
+    rgb.save("/tmp/xc_clean.png")
+    shapes = trace("/tmp/xc_clean.png", scale=6, mode="polygon", palette=["#000000", "#fae80a"], corner=80)
+    sym = [(d, "#ffe700", bb) for d, f, bb in shapes if f == "#fae80a"]
+    word = [(d, "#1c1c1c", bb) for d, f, bb in shapes if f == "#000000"]
+    write("xcover", sym, word)
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["dcx", "otivo", "aev", "athena", "cover_genius", "crunchwork", "hudson", "alpha_indigo", "task"]
     for w in which:
