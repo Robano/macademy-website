@@ -35,7 +35,7 @@ CASE_CONTENT = {
         "year": "2024",
         "did": ["Brand strategy", "Personality", "Tone of voice", "Visual identity", "Logo", "Website and app", "Institutional platform"],
         "challenge": """<p>Cryptocurrencies have been around for more than a decade, but a lack of clarity about how they work, poorly executed exchange sites and fears of fraud have put many Australians off.</p>
-<p>dcx set out to capture this untapped market with a more reputable platform — one that feels secure, professional, stable and trusted. They needed a creative partner to define the new brand, the website and the marketing collateral to launch it.</p>""",
+<p>dcx saw an opportunity the rest of the category had ignored: everyday Australian families. The strategy was to be the safe, family-friendly exchange — buying crypto should feel as familiar and dependable as banking with the big bank down the road. They needed a creative partner to define the new brand, the website and the marketing collateral to launch it.</p>""",
         "approach": """<p>We started with why, distilling the brand into a single purpose and a promise to match. From there we built the strategic foundations, the personality and the tone of voice, then designed an identity and visual language that could stretch from a consumer app to an institutional trading platform.</p>""",
         "brand": {
             "strategy": ("<p>A single purpose — <strong>liberating investments for everyone</strong> — and a brand promise to match: <strong>Crypto you can count on</strong>. Four brand principles (professional, simple, accessible and helpful) guide every decision, with unique selling points to keep the story consistent.</p>",
