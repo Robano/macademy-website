@@ -868,7 +868,12 @@ page("privacy", "Privacy policy", f"""
 # ======================= 404, sitemap, misc =======================
 page("404-tmp", "Page not found", f"""
 {page_head("404", "This page has wandered off", SOFT, "The link may be old, or the page may have moved.")}
-<section class="section"><div class="wrap narrow"><a class="btn" href="/">Back to home {ARROW}</a> <a class="btn btn-ghost" href="/work/">See our work</a></div></section>""")
+<section class="section"><div class="wrap narrow"><a class="btn" href="/">Back to home {ARROW}</a> <a class="btn btn-ghost" href="/work/">See our work</a></div></section>
+<script>/* old Squarespace galleries and pages: send visitors to the matching page */
+(function(){{var m={{"athena":"athena-case-study","otivo":"otivo-case-study","cover-genius":"cover-genius-case-study","alpha-indigo":"alpha-indigo-case-study",
+"hudson-rebrand":"hudson-case-study","codafication-gallery":"codafication","task":"task-case-study","strip-tees":"strip-tees-case-study","clients":"work",
+"dcx":"dcx-case-study","applied-ev":"applied-ev-case-study","blog":"","cart":"","search":"","contact":"contact-us","about-us":"about"}};
+var seg=location.pathname.split("/").filter(Boolean)[0]||"";if(seg in m)location.replace("/"+(m[seg]?m[seg]+"/":""));}})();</script>""")
 PAGES_BUILT.remove("404-tmp")
 os.replace(f"{ROOT}/404-tmp/index.html", f"{ROOT}/404.html"); os.rmdir(f"{ROOT}/404-tmp")
 s = open(f"{ROOT}/404.html").read().replace('href="../', 'href="/').replace('src="../', 'src="/')
