@@ -745,3 +745,7 @@ strong { font-weight: 600; }
   .demo-steps li.on { display: block; } }
 @media (prefers-reduced-motion: reduce) {
   .app-demo .app-screen img { transform: translateX(100%) !important; } .app-demo .app-screen img:last-child { transform: none !important; } }
+/* demo without the step list: phone centred again */
+.app-demo .app-phone { left: 50%; }
+.app-demo::after { background: radial-gradient(30% 45% at 50% 52%, rgba(255,219,0,.28), rgba(255,219,0,0) 70%); }
+@media (max-width: 760px) { .app-demo .app-phone { top: 50%; height: 82%; } .app-demo::after { background: radial-gradient(40% 40% at 50% 52%, rgba(255,219,0,.25), rgba(255,219,0,0) 70%); } }
