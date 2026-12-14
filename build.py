@@ -499,6 +499,24 @@ LOGOS = {
     "task-case-study": ("task", "#ffe500", "#111111"),
 }
 
+# animated character bands, shown in the visual language section: slug -> (background, [(file, alt, motion)])
+CHARACTERS = {
+    "task-case-study": ("#ffe500", [
+        ("task-1-fun", "Girl with a ball", "hop"), ("task-2-flexible", "Boy skipping rope", "bounce"),
+        ("task-3-educational", "Girl reading a book", "sway"), ("task-4-safe", "Boy with a giant pencil", "sway"),
+        ("task-2a-flexible", "Girl doing a handstand", "wobble"), ("task-5-care-before-a", "Girl waving", "wave"),
+        ("task-6-care-after", "Girl jumping for joy", "hop"), ("task-7-care-vacation", "Girl leaping", "bounce"),
+        ("task-safe-2", "Girl with plaits dancing", "wave")]),
+}
+
+
+def characters(slug):
+    bg, kids = CHARACTERS[slug]
+    imgs = "".join(f'<img class="kid kid-{m}" style="--i:{k}" src="{{R}}images/task/{f}.svg" alt="{html.escape(a)}" loading="lazy">'
+                   for k, (f, a, m) in enumerate(kids))
+    return f'<figure class="kids-band" style="--bg:{bg}"><div class="kids">{imgs}</div><figcaption>A cast of hand-drawn kids, brought to life.</figcaption></figure>'
+
+
 # brand families: logos shown together under the main logo states
 FAMILY = {   # slug: (heading, line, [(logo file, label)])
     "cover-genius-case-study": ("One family", "Each brand stands on its own, built from the same shapes, type and angles.",
@@ -629,6 +647,7 @@ def case_body(i):
         if key not in C["brand"]: continue
         txt, imgs = C["brand"][key]
         extra = logo_states(slug, client) if key == "logo" and slug in LOGOS else ""
+        if key == "visual" and slug in CHARACTERS: extra = characters(slug)
         if key == "logo" and slug in LOGOS: imgs = []
         tonly = " text-only" if not imgs and not extra else ""
         facets.append(f'<div class="facet facet-{key}{tonly}"><div class="facet-text"><h3>{label}</h3>{txt}</div>{extra}{figs(imgs, client)}</div>')
