@@ -184,7 +184,7 @@ def page_head(eyebrow, title, colour, lead="", light=False):
 # ======================= CASE STUDY DATA =======================
 CASES = [
     ("dcx-case-study", "dcx", "dcx", "Brand launch",
-     "A new brand, website and institutional platform for an Australian crypto exchange built around trust. <span class=card-note>Launching soon</span>",
+     "A new brand, website and institutional platform for a crypto exchange made for everyday Australian families. <span class=card-note>Launching soon</span>",
      "#ffdb00", "dcx-magazine-03.webp", True),
     ("applied-ev-case-study", "applied-ev", "Applied EV", "Brand strategy, naming and website",
      "Brand strategy, naming and a new website for the Australian technology company helping shape the future of autonomous vehicles.",
@@ -330,6 +330,8 @@ CORRECTIONS = [
     ("task-case-study", "are one of the fastest-growing providers of child care services for Australian school kids.",
      "is a fast-growing provider of before and after school care for kids across New South Wales."),
     ("athena-case-study", "and adverting examples", "and advertising examples"),
+    ("dcx-case-study", "an Australian cryptocurrency exchange built to feel as trusted as a big bank.",
+     "a crypto exchange made for everyday Australian families, with the safety and familiarity of the bank they already use."),
 ]
 
 # Impact stats shown under each case-study header. (value, label); sources listed beneath.
